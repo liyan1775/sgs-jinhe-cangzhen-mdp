@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+video/build/
+video/output/*.mp4
+video/output/keyframes/
+*.wav
+*.mp3
+*.tmp
+.DS_Store
+Thumbs.db

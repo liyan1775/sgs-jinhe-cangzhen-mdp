@@ -1,0 +1,1332 @@
+{
+  "bang_bang": {
+    "draw_costs": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      20,
+      20
+    ],
+    "D_k": [
+      20,
+      36,
+      48,
+      56,
+      60,
+      60,
+      60,
+      60,
+      40,
+      20
+    ],
+    "E_k": [
+      46.0,
+      48.888889,
+      50.5,
+      50.857143,
+      50.0,
+      48.0,
+      45.0,
+      40.0,
+      30.0,
+      20.0
+    ]
+  },
+  "exact_coin_models": {
+    "R1": {
+      "reset_mode": "R1",
+      "alpha": 1.0,
+      "lambda_star": 2.7007599405351357,
+      "g_residual": -2.1603163702366146e-11,
+      "V": [
+        0.0,
+        -5.01980650119223,
+        -8.431089749299415,
+        -10.309912069459712,
+        -11.585893483650125
+      ],
+      "pi": [
+        0.32258975317079797,
+        0.2649421953028566,
+        0.2175963934438178,
+        0.10280401070158134,
+        0.09206764738094628
+      ],
+      "avg_R_per_step": 17.98042294279356,
+      "avg_C_per_step": 6.657542076565488,
+      "thresholds_summary": {
+        "m=0(刷费1)": {
+          "open_prob": 0.178702,
+          "expected_refreshes_if_stay": 5.6,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=1(刷费2)": {
+          "open_prob": 0.178702,
+          "expected_refreshes_if_stay": 5.6,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=2(刷费3)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=3(刷费4)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=4(刷费5)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        }
+      },
+      "chase_after_3_miss": {
+        "J=100": {
+          "rem_n50=0": "STOP",
+          "rem_n50=1": "STOP",
+          "rem_n50=2": "DRAW"
+        },
+        "J=200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=300": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=400": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=500": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=600": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=800": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1000": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        }
+      }
+    },
+    "R1b": {
+      "reset_mode": "R1b",
+      "alpha": 1.0,
+      "lambda_star": 2.579358754928762,
+      "g_residual": -2.1863577615022223e-10,
+      "V": [
+        0.0,
+        -5.111204046573976,
+        -8.755172798632564,
+        -10.612657253766862,
+        -11.831282346068216
+      ],
+      "pi": [
+        0.2820118149715724,
+        0.23161563138786967,
+        0.19022536594294523,
+        0.1562316395974584,
+        0.1399155481001543
+      ],
+      "avg_R_per_step": 17.669531532912778,
+      "avg_C_per_step": 6.850358252557007,
+      "thresholds_summary": {
+        "m=0(刷费1)": {
+          "open_prob": 0.178702,
+          "expected_refreshes_if_stay": 5.6,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=1(刷费2)": {
+          "open_prob": 0.178702,
+          "expected_refreshes_if_stay": 5.6,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=2(刷费3)": {
+          "open_prob": 0.178702,
+          "expected_refreshes_if_stay": 5.6,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=3(刷费4)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=4(刷费5)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        }
+      },
+      "chase_after_3_miss": {
+        "J=100": {
+          "rem_n50=0": "STOP",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=300": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=400": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=500": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=600": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=800": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1000": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        }
+      }
+    },
+    "R2": {
+      "reset_mode": "R2",
+      "alpha": 1.0,
+      "lambda_star": 2.1133177227511624,
+      "g_residual": -9.796208289003516e-11,
+      "V": [
+        0.0,
+        -8.246643807298291,
+        -14.459837126571353,
+        -18.62206237283366,
+        -20.7138368247636
+      ],
+      "pi": [
+        0.01018874202631001,
+        0.010090187463465216,
+        0.00998732756747222,
+        0.009885516230610755,
+        0.9598482267121418
+      ],
+      "avg_R_per_step": 21.71706492721032,
+      "avg_C_per_step": 10.276289595980156,
+      "thresholds_summary": {
+        "m=0(刷费1)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=1(刷费2)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=2(刷费3)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=3(刷费4)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=4(刷费5)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        }
+      },
+      "chase_after_3_miss": {
+        "J=100": {
+          "rem_n50=0": "STOP",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=300": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=400": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=500": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=600": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=800": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1000": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        }
+      }
+    },
+    "R1_replace_group5": {
+      "reset_mode": "R1",
+      "alpha": 1.0,
+      "lambda_star": 2.7282350517907616,
+      "g_residual": -2.0297541425406962e-10,
+      "V": [
+        0.0,
+        -5.059822773170451,
+        -8.52205612774976,
+        -10.387684018195255,
+        -11.65998224645679
+      ],
+      "pi": [
+        0.3258138303814155,
+        0.26630621958774425,
+        0.21766725650686528,
+        0.10150799309702345,
+        0.08870470042695147
+      ],
+      "avg_R_per_step": 18.22470097544444,
+      "avg_C_per_step": 6.680033292470553,
+      "thresholds_summary": {
+        "m=0(刷费1)": {
+          "open_prob": 0.182643,
+          "expected_refreshes_if_stay": 5.48,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=1(刷费2)": {
+          "open_prob": 0.182643,
+          "expected_refreshes_if_stay": 5.48,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=2(刷费3)": {
+          "open_prob": 0.533655,
+          "expected_refreshes_if_stay": 1.87,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=3(刷费4)": {
+          "open_prob": 0.533655,
+          "expected_refreshes_if_stay": 1.87,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=4(刷费5)": {
+          "open_prob": 0.533655,
+          "expected_refreshes_if_stay": 1.87,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        }
+      },
+      "chase_after_3_miss": {
+        "J=100": {
+          "rem_n50=0": "STOP",
+          "rem_n50=1": "STOP",
+          "rem_n50=2": "DRAW"
+        },
+        "J=200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=300": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=400": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=500": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=600": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=800": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1000": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        }
+      }
+    },
+    "R1_jiangyin_recycle": {
+      "lambda_star": 2.8204583116047455,
+      "avg_R_per_step": 17.9292979797972,
+      "avg_C_per_step": 6.356873954146848,
+      "p_open_by_m": [
+        0.1797592708333334,
+        0.23744362500000005,
+        0.4266240833333334,
+        0.5133701458333334,
+        0.5345285000000001
+      ],
+      "roi_vs_200yb": null,
+      "g_residual": 0.0
+    }
+  },
+  "policy_comparison": {
+    "S0_full10": {
+      "policy": "S0_full10",
+      "p_open": 1.0000000000000004,
+      "avg_R_per_step": 44.596383603020534,
+      "avg_C_per_step": 117.00000000000006,
+      "ratio_coin_per_筹": 0.38116567182068817,
+      "cost_per_1000_coins": 2623.5311150224206,
+      "cost_per_10000_coins": 26235.311150224203
+    },
+    "S1_blind3": {
+      "policy": "S1_blind3",
+      "p_open": 1.0000000000000004,
+      "avg_R_per_step": 13.37891508090616,
+      "avg_C_per_step": 12.0,
+      "ratio_coin_per_筹": 1.1149095900755133,
+      "cost_per_1000_coins": 896.9337145375794,
+      "cost_per_10000_coins": 8969.337145375794
+    },
+    "S2_blind5": {
+      "policy": "S2_blind5",
+      "p_open": 1.0000000000000004,
+      "avg_R_per_step": 22.298191801510267,
+      "avg_C_per_step": 29.999999999999996,
+      "ratio_coin_per_筹": 0.7432730600503423,
+      "cost_per_1000_coins": 1345.4005718063688,
+      "cost_per_10000_coins": 13454.005718063687
+    },
+    "S3_200_chase": {
+      "policy": "S3_200_chase",
+      "p_open": 0.04104555704944941,
+      "avg_R_per_step": 11.700336262807209,
+      "avg_C_per_step": 6.471788034369295,
+      "ratio_coin_per_筹": 1.8078985592035786,
+      "cost_per_1000_coins": 553.1283793049337,
+      "cost_per_10000_coins": 5531.283793049336
+    },
+    "S4_150_3draw": {
+      "policy": "S4_150_3draw",
+      "p_open": 0.06353754556061664,
+      "avg_R_per_step": 4.691296681379371,
+      "avg_C_per_step": 4.886376972055889,
+      "ratio_coin_per_筹": 0.9600767006327716,
+      "cost_per_1000_coins": 1041.583447802572,
+      "cost_per_10000_coins": 10415.83447802572
+    },
+    "S_simple": {
+      "policy": "S_simple",
+      "p_open": 0.32258975317079797,
+      "avg_R_per_step": 17.92453761123058,
+      "avg_C_per_step": 6.6407904756864085,
+      "ratio_coin_per_筹": 2.69915722787171,
+      "cost_per_1000_coins": 370.486013068791,
+      "cost_per_10000_coins": 3704.86013068791
+    },
+    "S_free_only_13d": {
+      "policy": "S_free_only_13d",
+      "p_open_per_free": 0.03790444444444446,
+      "expected_boxes_13d": 0.492757777777778,
+      "expected_R_13d": 81.23009190938515,
+      "expected_C_13d": 9.957965333333334,
+      "ratio_coin_per_筹": 8.157298121683072
+    }
+  },
+  "alpha_sensitivity": [
+    {
+      "alpha": 1.0,
+      "lambda_star": 2.7007599405351357,
+      "thresholds_summary": {
+        "m=0(刷费1)": {
+          "open_prob": 0.178702,
+          "expected_refreshes_if_stay": 5.6,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=1(刷费2)": {
+          "open_prob": 0.178702,
+          "expected_refreshes_if_stay": 5.6,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=2(刷费3)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=3(刷费4)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=4(刷费5)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        }
+      },
+      "chase_after_3_miss": {
+        "J=100": {
+          "rem_n50=0": "STOP",
+          "rem_n50=1": "STOP",
+          "rem_n50=2": "DRAW"
+        },
+        "J=200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=300": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=400": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=500": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=600": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=800": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1000": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        }
+      }
+    },
+    {
+      "alpha": 0.7,
+      "lambda_star": 2.5465086199346842,
+      "thresholds_summary": {
+        "m=0(刷费1)": {
+          "open_prob": 0.173886,
+          "expected_refreshes_if_stay": 5.75,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=1(刷费2)": {
+          "open_prob": 0.178702,
+          "expected_refreshes_if_stay": 5.6,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=2(刷费3)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=3(刷费4)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=4(刷费5)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        }
+      },
+      "chase_after_3_miss": {
+        "J=100": {
+          "rem_n50=0": "STOP",
+          "rem_n50=1": "STOP",
+          "rem_n50=2": "DRAW"
+        },
+        "J=200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=300": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=400": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=500": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=600": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=800": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1000": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        }
+      }
+    },
+    {
+      "alpha": 0.5,
+      "lambda_star": 2.4200533585371886,
+      "thresholds_summary": {
+        "m=0(刷费1)": {
+          "open_prob": 0.173886,
+          "expected_refreshes_if_stay": 5.75,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=1(刷费2)": {
+          "open_prob": 0.173886,
+          "expected_refreshes_if_stay": 5.75,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=2(刷费3)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=3(刷费4)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=4(刷费5)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        }
+      },
+      "chase_after_3_miss": {
+        "J=100": {
+          "rem_n50=0": "STOP",
+          "rem_n50=1": "STOP",
+          "rem_n50=2": "DRAW"
+        },
+        "J=200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=300": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=400": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=500": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=600": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=800": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1000": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        }
+      }
+    },
+    {
+      "alpha": 0.3,
+      "lambda_star": 2.2689725282816653,
+      "thresholds_summary": {
+        "m=0(刷费1)": {
+          "open_prob": 0.173886,
+          "expected_refreshes_if_stay": 5.75,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=1(刷费2)": {
+          "open_prob": 0.173886,
+          "expected_refreshes_if_stay": 5.75,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=2(刷费3)": {
+          "open_prob": 0.522731,
+          "expected_refreshes_if_stay": 1.91,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=3(刷费4)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=4(刷费5)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        }
+      },
+      "chase_after_3_miss": {
+        "J=100": {
+          "rem_n50=0": "STOP",
+          "rem_n50=1": "STOP",
+          "rem_n50=2": "DRAW"
+        },
+        "J=200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=300": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=400": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=500": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=600": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=800": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1000": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        }
+      }
+    },
+    {
+      "alpha": 0.2,
+      "lambda_star": 2.1818969994001236,
+      "thresholds_summary": {
+        "m=0(刷费1)": {
+          "open_prob": 0.173886,
+          "expected_refreshes_if_stay": 5.75,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=1(刷费2)": {
+          "open_prob": 0.173886,
+          "expected_refreshes_if_stay": 5.75,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=2(刷费3)": {
+          "open_prob": 0.522731,
+          "expected_refreshes_if_stay": 1.91,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=3(刷费4)": {
+          "open_prob": 0.522731,
+          "expected_refreshes_if_stay": 1.91,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=4(刷费5)": {
+          "open_prob": 0.527547,
+          "expected_refreshes_if_stay": 1.9,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        }
+      },
+      "chase_after_3_miss": {
+        "J=100": {
+          "rem_n50=0": "STOP",
+          "rem_n50=1": "STOP",
+          "rem_n50=2": "DRAW"
+        },
+        "J=200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=300": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=400": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=500": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=600": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=800": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1000": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        }
+      }
+    },
+    {
+      "alpha": 0.1,
+      "lambda_star": 2.0934243570536637,
+      "thresholds_summary": {
+        "m=0(刷费1)": {
+          "open_prob": 0.162548,
+          "expected_refreshes_if_stay": 6.15,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=1(刷费2)": {
+          "open_prob": 0.162548,
+          "expected_refreshes_if_stay": 6.15,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=2(刷费3)": {
+          "open_prob": 0.511393,
+          "expected_refreshes_if_stay": 1.96,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=3(刷费4)": {
+          "open_prob": 0.511393,
+          "expected_refreshes_if_stay": 1.96,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=4(刷费5)": {
+          "open_prob": 0.522731,
+          "expected_refreshes_if_stay": 1.91,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        }
+      },
+      "chase_after_3_miss": {
+        "J=100": {
+          "rem_n50=0": "STOP",
+          "rem_n50=1": "STOP",
+          "rem_n50=2": "DRAW"
+        },
+        "J=200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=300": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=400": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=500": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=600": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=800": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1000": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        }
+      }
+    },
+    {
+      "alpha": 0.05,
+      "lambda_star": 2.054414384701886,
+      "thresholds_summary": {
+        "m=0(刷费1)": {
+          "open_prob": 0.159441,
+          "expected_refreshes_if_stay": 6.27,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=1(刷费2)": {
+          "open_prob": 0.162548,
+          "expected_refreshes_if_stay": 6.15,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 2
+        },
+        "m=2(刷费3)": {
+          "open_prob": 0.511393,
+          "expected_refreshes_if_stay": 1.96,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=3(刷费4)": {
+          "open_prob": 0.511393,
+          "expected_refreshes_if_stay": 1.96,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        },
+        "m=4(刷费5)": {
+          "open_prob": 0.511393,
+          "expected_refreshes_if_stay": 1.96,
+          "min_J_opened": 100,
+          "min_n50_when_J0": 1
+        }
+      },
+      "chase_after_3_miss": {
+        "J=100": {
+          "rem_n50=0": "STOP",
+          "rem_n50=1": "STOP",
+          "rem_n50=2": "DRAW"
+        },
+        "J=200": {
+          "rem_n50=0": "STOP",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=300": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=400": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=500": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=600": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=800": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1000": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        },
+        "J=1200": {
+          "rem_n50=0": "DRAW",
+          "rem_n50=1": "DRAW",
+          "rem_n50=2": "DRAW"
+        }
+      }
+    }
+  ],
+  "yuanbao_models": {
+    "mainstream": {
+      "lambda_star": 71.04717730037486,
+      "avg_R_per_step": 548.5827578152708,
+      "avg_C_per_step": 7.721387093198091,
+      "p_open_by_m": [
+        0.42185206666666675,
+        0.5880873000000002,
+        0.7197323833333334,
+        0.8450031666666669,
+        0.9036668333333335
+      ],
+      "roi_vs_200yb": 0.35523588650187427,
+      "g_residual": 1.1723955140041653e-13
+    },
+    "mainstream_recycle": {
+      "lambda_star": 60.18870980496281,
+      "avg_R_per_step": 424.9484097095905,
+      "avg_C_per_step": 7.06026779911719,
+      "p_open_by_m": [
+        0.3874441277777778,
+        0.5171283111111112,
+        0.6594364000000001,
+        0.7717830000000001,
+        0.8737683333333335
+      ],
+      "roi_vs_200yb": 0.30094354902481407,
+      "g_residual": 3.202565324045281e-09
+    },
+    "conservative": {
+      "lambda_star": 57.786623456215224,
+      "avg_R_per_step": 445.0152186806116,
+      "avg_C_per_step": 7.701007466162104,
+      "p_open_by_m": [
+        0.42007777777777777,
+        0.5678367555555557,
+        0.7082087611111112,
+        0.814138088888889,
+        0.8909770000000001
+      ],
+      "roi_vs_200yb": 0.2889331172810761,
+      "g_residual": 6.394884621840902e-14
+    },
+    "no_recycle": {
+      "lambda_star": 57.806520173504154,
+      "avg_R_per_step": 428.3930445898223,
+      "avg_C_per_step": 7.410808388119822,
+      "p_open_by_m": [
+        0.35307877777777785,
+        0.49776905555555573,
+        0.6270192666666669,
+        0.7492410000000002,
+        0.8274466666666668
+      ],
+      "roi_vs_200yb": 0.28903260086752075,
+      "g_residual": 2.1316282072803006e-14
+    },
+    "breakeven_coin_yuanbao_conservative": 66.3831787109375
+  },
+  "mc_verification": {
+    "S0_full10": {
+      "policy": "S0_full10",
+      "steps": 200000,
+      "boxes_opened": 200000,
+      "refreshes": 0,
+      "total_coins": 8943250,
+      "total_cost": 23400000,
+      "sim_ratio": 0.38219017094017094,
+      "exact_ratio": 0.38116567182068817,
+      "rel_error_pct": 0.2687805317276117
+    },
+    "S1_blind3": {
+      "policy": "S1_blind3",
+      "steps": 200000,
+      "boxes_opened": 200000,
+      "refreshes": 0,
+      "total_coins": 2653400,
+      "total_cost": 2400000,
+      "sim_ratio": 1.1055833333333334,
+      "exact_ratio": 1.1149095900755133,
+      "rel_error_pct": 0.8365034102494567
+    },
+    "S2_blind5": {
+      "policy": "S2_blind5",
+      "steps": 200000,
+      "boxes_opened": 200000,
+      "refreshes": 0,
+      "total_coins": 4464650,
+      "total_cost": 6000000,
+      "sim_ratio": 0.7441083333333334,
+      "exact_ratio": 0.7432730600503423,
+      "rel_error_pct": 0.11237771525507345
+    },
+    "S3_200_chase": {
+      "policy": "S3_200_chase",
+      "steps": 300000,
+      "boxes_opened": 12279,
+      "refreshes": 287721,
+      "total_coins": 3482250,
+      "total_cost": 1941011,
+      "sim_ratio": 1.794039291894791,
+      "exact_ratio": 1.8078985592035786,
+      "rel_error_pct": 0.7665954064863543
+    },
+    "S4_150_3draw": {
+      "policy": "S4_150_3draw",
+      "steps": 300000,
+      "boxes_opened": 18941,
+      "refreshes": 281059,
+      "total_coins": 1414200,
+      "total_cost": 1465420,
+      "sim_ratio": 0.9650475631559553,
+      "exact_ratio": 0.9600767006327716,
+      "rel_error_pct": 0.5177568125450253
+    },
+    "S_simple": {
+      "policy": "S_simple",
+      "steps": 300000,
+      "boxes_opened": 96855,
+      "refreshes": 203145,
+      "total_coins": 5377100,
+      "total_cost": 1987318,
+      "sim_ratio": 2.705706887372831,
+      "exact_ratio": 2.69915722787171,
+      "rel_error_pct": 0.24265572355284323
+    },
+    "S_star_R1": {
+      "policy": "S_star_R1",
+      "steps": 300000,
+      "boxes_opened": 96667,
+      "refreshes": 203333,
+      "total_coins": 5362250,
+      "total_cost": 1993308,
+      "sim_ratio": 2.6901261621385153,
+      "exact_ratio": 2.7007599405351357,
+      "rel_error_pct": 0.3937328244921087
+    }
+  },
+  "target_distributions": {
+    "S_star_R1": {
+      "400": {
+        "target_coins": 400,
+        "n_trials": 2500,
+        "mean_cost": 181.2568,
+        "std_cost": 84.25513903472002,
+        "p50": 173.0,
+        "p75": 234.0,
+        "p90": 293.0,
+        "p95": 330.0
+      },
+      "1000": {
+        "target_coins": 1000,
+        "n_trials": 2500,
+        "mean_cost": 405.0532,
+        "std_cost": 129.320766970197,
+        "p50": 398.0,
+        "p75": 489.0,
+        "p90": 577.0,
+        "p95": 624.0
+      },
+      "1200": {
+        "target_coins": 1200,
+        "n_trials": 2500,
+        "mean_cost": 477.6752,
+        "std_cost": 142.37977702244095,
+        "p50": 468.0,
+        "p75": 567.0,
+        "p90": 671.0,
+        "p95": 720.0
+      },
+      "10000": {
+        "target_coins": 10000,
+        "n_trials": 2500,
+        "mean_cost": 3735.8456,
+        "std_cost": 415.3157046881806,
+        "p50": 3728.0,
+        "p75": 4015.25,
+        "p90": 4268.1,
+        "p95": 4409.049999999999
+      }
+    },
+    "S0_full10": {
+      "400": {
+        "target_coins": 400,
+        "n_trials": 2500,
+        "mean_cost": 1211.6988,
+        "std_cost": 512.2914046502831,
+        "p50": 1170.0,
+        "p75": 1521.0,
+        "p90": 1872.0,
+        "p95": 2106.0
+      },
+      "1000": {
+        "target_coins": 1000,
+        "n_trials": 2500,
+        "mean_cost": 2796.7212,
+        "std_cost": 843.6203607491701,
+        "p50": 2808.0,
+        "p75": 3393.0,
+        "p90": 3861.0,
+        "p95": 4212.0
+      },
+      "1200": {
+        "target_coins": 1200,
+        "n_trials": 2500,
+        "mean_cost": 3328.8372,
+        "std_cost": 916.7400400856069,
+        "p50": 3276.0,
+        "p75": 3861.0,
+        "p90": 4563.0,
+        "p95": 4914.0
+      },
+      "10000": {
+        "target_coins": 10000,
+        "n_trials": 2500,
+        "mean_cost": 26376.48,
+        "std_cost": 2649.665395932098,
+        "p50": 26325.0,
+        "p75": 28197.0,
+        "p90": 29835.0,
+        "p95": 30654.0
+      }
+    }
+  },
+  "elapsed_seconds": 69.93
+}
