@@ -1,0 +1,10 @@
+{
+  "voice": "zh-CN-YunjianNeural",
+  "rate": "+4%",
+  "pitch": "+0Hz",
+  "sample_rate": 48000,
+  "inter_line_pause_sec": 0.14,
+  "inter_scene_pause_sec": 0.38,
+  "external_audio_dir": null,
+  "note": "如需替换为真人录音，请将 01.wav~36.wav 放入指定目录并设置 external_audio_dir，重跑 tts.py -> sfx.py -> render_video.py 即可。"
+}

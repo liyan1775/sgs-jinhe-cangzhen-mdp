@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #070b14;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    color: #f8fafc; position: relative;
+  }
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(56,189,248,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,0.045) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .bg-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(30,58,138,0.22) 0%, transparent 65%);
+  }
+
+  /* 顶部 6 段章节进度条 */
+  .topbar {
+    position: absolute; top: 24px; left: 56px; right: 56px; height: 48px;
+    display: flex; gap: 10px; z-index: 20; align-items: center;
+  }
+  .chap {
+    flex: 1; height: 38px; border-radius: 9px;
+    background: rgba(15,23,42,0.85); border: 1.5px solid #273549;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; color: #64748b;
+  }
+  .chap-fill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+    background: linear-gradient(90deg, rgba(245,158,11,0.32), rgba(56,189,248,0.32));
+  }
+  .chap.active { border-color: #f59e0b; color: #fde68a; }
+  .chap.done { border-color: #10b981; color: #6ee7b7; }
+  .chap span { position: relative; z-index: 2; }
+
+  /* 主舞台 */
+  .stage {
+    position: absolute; top: 88px; left: 56px; right: 56px; bottom: 162px;
+    z-index: 10;
+  }
+  .scene { position: absolute; inset: 0; display: none; }
+  .scene.active { display: block; }
+
+  /* 底部大字幕栏 */
+  .sub-wrap {
+    position: absolute; left: 96px; right: 96px; bottom: 30px; height: 112px;
+    display: flex; align-items: center; justify-content: center; z-index: 30;
+  }
+  .sub-box {
+    background: rgba(6,10,20,0.92); border: 2px solid rgba(245,158,11,0.45);
+    border-radius: 16px; padding: 16px 36px; text-align: center;
+    font-size: 35px; font-weight: 800; line-height: 1.38; color: #f8fafc;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.65); max-width: 1700px;
+  }
+  .hl { color: #fbbf24; }
+
+  /* 公共卡片 */
+  .card {
+    background: rgba(15,23,42,0.92); border: 2px solid #273549;
+    border-radius: 22px; padding: 30px 34px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+  }
+  .h-title {
+    font-size: 42px; font-weight: 900; color: #fde68a; margin-bottom: 18px;
+    letter-spacing: 0.5px;
+  }
+  .mono { font-family: "Consolas", "Microsoft YaHei", monospace; }
+
+  /* 幕1: HOOK */
+  .s1-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; height: 100%; align-items: center; }
+  .bar-cmp { display: flex; align-items: flex-end; justify-content: center; gap: 80px; height: 520px; padding-bottom: 20px; }
+  .cmp-col { width: 220px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .cmp-num { font-size: 44px; font-weight: 900; margin-bottom: 12px; }
+  .cmp-bar { width: 100%; border-radius: 16px 16px 6px 6px; transition: none; }
+  .cmp-lbl { margin-top: 16px; font-size: 26px; font-weight: 800; color: #cbd5e1; text-align: center; }
+  .myth-item {
+    background: rgba(30,41,59,0.9); border: 2px solid #334155; border-radius: 16px;
+    padding: 24px 28px; margin-bottom: 24px; position: relative;
+  }
+  .myth-item h3 { font-size: 32px; color: #e2e8f0; margin-bottom: 8px; }
+  .myth-item p { font-size: 24px; color: #94a3b8; }
+  .stamp {
+    position: absolute; right: 24px; top: 18px; border: 4px solid #ef4444;
+    color: #ef4444; font-size: 30px; font-weight: 900; padding: 6px 16px; border-radius: 10px;
+    transform: rotate(-10deg); opacity: 0;
+  }
+
+  /* 幕2: 抄作业区 */
+  .s2-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 30px; height: 100%; align-items: stretch; }
+  .ten-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 18px 0; }
+  .ten-cell {
+    height: 112px; border-radius: 14px; background: #1e293b; border: 2px solid #334155;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; color: #94a3b8;
+  }
+  .ten-cell.jackpot { background: rgba(245,158,11,0.22); border-color: #fbbf24; color: #fde68a; }
+  .ten-cell.c50 { background: rgba(16,185,129,0.20); border-color: #10b981; color: #6ee7b7; }
+  .rule-card {
+    border-left: 6px solid #475569; background: rgba(30,41,59,0.85);
+    border-radius: 14px; padding: 18px 24px; margin-bottom: 16px; opacity: 0.3;
+  }
+  .rule-card.on { opacity: 1; border-left-color: #f59e0b; background: rgba(30,41,59,0.98); box-shadow: 0 8px 24px rgba(245,158,11,0.15); }
+  .rule-card.red.on { border-left-color: #ef4444; box-shadow: 0 8px 24px rgba(239,68,68,0.15); }
+  .rule-card h4 { font-size: 28px; color: #fde68a; margin-bottom: 6px; }
+  .rule-card.red h4 { color: #fca5a5; }
+  .rule-card p { font-size: 23px; color: #e2e8f0; line-height: 1.45; }
+
+  /* 幕3~5 Canvas + 侧栏 */
+  .split-stage { display: grid; grid-template-columns: 1.32fr 0.68fr; gap: 28px; height: 100%; align-items: stretch; }
+  canvas.viz { width: 100%; height: 100%; display: block; border-radius: 20px; background: rgba(11,17,32,0.95); border: 2px solid #273549; }
+
+  .kpi-box {
+    background: #1e293b; border: 2px solid #334155; border-radius: 16px;
+    padding: 18px 22px; margin-bottom: 16px;
+  }
+  .kpi-k { font-size: 21px; color: #94a3b8; font-weight: 700; }
+  .kpi-v { font-size: 40px; font-weight: 900; color: #fde68a; margin-top: 4px; }
+  .kpi-v.green { color: #34d399; }
+  .kpi-v.red { color: #f87171; }
+  .kpi-v.blue { color: #38bdf8; }
+
+  /* 幕6: 开源计算器演示 */
+  .s6-wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; height: 100%; align-items: center; }
+  .mock-ui {
+    background: #0f172a; border: 3px solid #f59e0b; border-radius: 22px; padding: 28px;
+    box-shadow: 0 20px 50px rgba(245,158,11,0.2);
+  }
+  .mock-btn-row { display: flex; gap: 12px; margin: 14px 0 22px; }
+  .m-btn {
+    padding: 12px 20px; border-radius: 10px; background: #1e293b; border: 2px solid #334155;
+    font-size: 22px; font-weight: 700; color: #cbd5e1;
+  }
+  .m-btn.act { background: rgba(245,158,11,0.24); border-color: #fbbf24; color: #fde68a; }
+  .mock-res {
+    background: rgba(16,185,129,0.14); border: 2.5px solid #10b981; border-radius: 16px;
+    padding: 24px; text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- 顶部章节进度条 -->
+  <div class="topbar" id="topbar">
+    <div class="chap" data-s="S1_HOOK"><div class="chap-fill"></div><span>01 暴击开局</span></div>
+    <div class="chap" data-s="S2_CHEATSHEET"><div class="chap-fill"></div><span>02 3秒抄作业</span></div>
+    <div class="chap" data-s="S3_BANGBANG"><div class="chap-fill"></div><span>03 60平台定理</span></div>
+    <div class="chap" data-s="S4_MDP_RESET"><div class="chap-fill"></div><span>04 5态MDP洗刷费</span></div>
+    <div class="chap" data-s="S5_VERIFY_ROI"><div class="chap-fill"></div><span>05 30万步验算&ROI</span></div>
+    <div class="chap" data-s="S6_OPENSOURCE_OUTRO"><div class="chap-fill"></div><span>06 开源计算器</span></div>
+  </div>
+
+  <!-- 主舞台 -->
+  <div class="stage">
+    <!-- 幕1: HOOK -->
+    <div class="scene" id="S1_HOOK">
+      <div class="s1-grid">
+        <div class="card" style="height:100%;display:flex;flex-direction:column;justify-content:space-between;">
+          <div class="h-title">目标：10,000 藏珍币（4选1高阶动态）</div>
+          <div class="bar-cmp">
+            <div class="cmp-col">
+              <div class="cmp-num" id="s1-n1" style="color:#94a3b8;">26,376 筹</div>
+              <div class="cmp-bar" id="s1-b1" style="height:360px;background:linear-gradient(180deg,#64748b,#334155);"></div>
+              <div class="cmp-lbl">无脑全清 10 格<br>(0.381 币/筹)</div>
+            </div>
+            <div class="cmp-col">
+              <div class="cmp-num" id="s1-n2" style="color:#34d399;">3,736 筹</div>
+              <div class="cmp-bar" id="s1-b2" style="height:55px;background:linear-gradient(180deg,#34d399,#059669);box-shadow:0 0 28px rgba(16,185,129,0.5);"></div>
+              <div class="cmp-lbl" style="color:#6ee7b7;">双层 MDP 最优解<br>(省 85.9% · 差7倍)</div>
+            </div>
+          </div>
+          <div style="text-align:center;font-size:32px;font-weight:900;color:#fbbf24;" id="s1-save-banner">
+            暴省 22,640 玉筹（效率提升 7.08 倍）
+          </div>
+        </div>
+
+        <div>
+          <div class="h-title">全网常见攻略的 2 大数学误区</div>
+          <div class="myth-item" id="s1-m1">
+            <h3>误区一：“只刷 200+ 藏珍币大奖才开盒”</h3>
+            <p>忽略高刷费惩罚，实际效率仅 1.81 币/筹，白白损失 1/3 收益！</p>
+            <div class="stamp" id="s1-st1">数学证伪 ❌</div>
+          </div>
+          <div class="myth-item" id="s1-m2">
+            <h3>误区二：“第 5~6 抽太贵，没出大奖就止损跑”</h3>
+            <p>未看穿第 5~8 抽锁定 60 恒定平台，半途弃盒等于白送沉没成本！</p>
+            <div class="stamp" id="s1-st2">严格劣策 ❌</div>
+          </div>
+          <div class="card" style="padding:20px 28px;border-color:#38bdf8;background:rgba(14,165,233,0.1);" id="s1-teaser">
+            <div style="font-size:28px;font-weight:800;color:#7dd3fc;">
+              先给三国杀玩家「3秒抄作业表」，再带硬核观众拆透底层暗门！
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 幕2: 抄作业区 -->
+    <div class="scene" id="S2_CHEATSHEET">
+      <div class="s2-grid">
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="h-title">实操演示：10 格锦盒状态</div>
+            <div style="font-size:24px;color:#94a3b8;" id="s2-box-desc">当前演示：连刷至 3 筹 · 遇「50币×1」普通盒</div>
+            <div class="ten-grid" id="s2-grid-cells"></div>
+          </div>
+          <div class="kpi-box" style="margin-bottom:0;border-color:#10b981;background:rgba(16,185,129,0.12);" id="s2-demo-verdict">
+            <div class="kpi-k" style="color:#6ee7b7;">当前最优指令</div>
+            <div class="kpi-v green" id="s2-verdict-txt">刷费≥3筹：开50币盒抽3抽洗刷费！</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;justify-content:center;">
+          <div class="rule-card" id="s2-r1">
+            <h4>① 看刷费定开盒（刷费阶梯重置）</h4>
+            <p>刷费 <span class="hl">1~2 筹</span>：总藏珍币 ≥ 100 才开；<br>连刷涨到 <span class="hl">3~5 筹</span>：有 1 个「50币」立刻开盒抽 3 抽洗回 1 筹！</p>
+          </div>
+          <div class="rule-card" id="s2-r2">
+            <h4>② 盒内二元追停（绝不半途跑）</h4>
+            <p>含 <span class="hl">单格 ≥ 200 币</span>：坚决追到出货（且满 3 抽）立刻停手；<br>最高单格 <span class="hl">≤ 100 币</span>：固定抽满 3 抽（12 筹）直接换盒！</p>
+          </div>
+          <div class="rule-card red" id="s2-r3">
+            <h4>③ 资源红线：严禁 200 元宝直购！</h4>
+            <p>直购 ROI 仅 <span class="hl">30%</span>；优先用仓库溢出功勋/校尉将印/地主豆/重置券换满 <span class="hl">5,000 筹</span>（95% 稳拿万币动态）；前 400 币换 40 冬至龙珠；微氪每日免费首刷挑 ≥200 币效率达 <span class="hl">8.16 币/筹</span>！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 幕3: 60-60-60-60 平台 -->
+    <div class="scene" id="S3_BANGBANG">
+      <div class="split-stage">
+        <canvas id="c-s3" class="viz" width="1180" height="820"></canvas>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="h-title">定理一：二元追停</div>
+            <div class="kpi-box">
+              <div class="kpi-k">第 k 抽单步等效命中成本</div>
+              <div class="kpi-v mono" style="font-size:32px;">D<sub>k</sub> = (11 - k) · c<sub>k</sub></div>
+            </div>
+            <div class="kpi-box" style="border-color:#f59e0b;background:rgba(245,158,11,0.12);">
+              <div class="kpi-k" style="color:#fcd34d;">第 5 ~ 8 抽恒定平台</div>
+              <div class="kpi-v mono">60 - 60 - 60 - 60</div>
+            </div>
+            <div class="kpi-box" style="border-color:#38bdf8;background:rgba(56,189,248,0.10);">
+              <div class="kpi-k" style="color:#7dd3fc;">追到命中的残余期望 E<sub>k</sub></div>
+              <div class="kpi-v blue mono" style="font-size:32px;">50.9 → 50 → 48 → 45 → 20</div>
+            </div>
+          </div>
+          <div style="font-size:24px;line-height:1.5;color:#e2e8f0;background:#1e293b;padding:18px;border-radius:14px;">
+            结论：第 4~9 抽恒有 <span class="hl">E<sub>k</sub> &lt; D<sub>k</sub></span> 且严格递减。熬过前 3 抽后，要么 3 抽跑，要么追到出货！
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 幕4: 5态 MDP & 洗刷费 -->
+    <div class="scene" id="S4_MDP_RESET">
+      <div class="split-stage">
+        <canvas id="c-s4" class="viz" width="1180" height="820"></canvas>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="h-title">定理二：洗刷费套利</div>
+            <div class="kpi-box">
+              <div class="kpi-k">Dinkelbach 最优性条件</div>
+              <div class="kpi-v mono" style="font-size:30px;">max E[R]/E[C] ⇔ g(λ*)=0</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-k">死刷 ≥200 大奖 (S3) vs 最优 (S*)</div>
+              <div class="kpi-v green mono">1.808 ➔ 2.701 <span style="font-size:26px;">(+49.4%)</span></div>
+            </div>
+            <div class="kpi-box" style="border-color:#f59e0b;">
+              <div class="kpi-k">5 态相对势能亏损 V(m)</div>
+              <div class="kpi-v mono" style="font-size:25px;">[0, -5.02, -8.43, -10.31, -11.59]</div>
+            </div>
+          </div>
+          <div style="font-size:23px;line-height:1.5;color:#e2e8f0;background:#1e293b;padding:18px;border-radius:14px;">
+            连刷到 <span class="hl">3~5 筹</span> 时，拿 50 币盒抽 3 抽（12 筹刮 15 币）把刷费洗回 1 筹，一举抹平 -11.59 币势能坑！
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 幕5: 验算 + 黑盒相变 + 元宝ROI -->
+    <div class="scene" id="S5_VERIFY_ROI">
+      <div class="split-stage">
+        <canvas id="c-s5" class="viz" width="1180" height="820"></canvas>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="h-title">极限检验与元宝红线</div>
+            <div class="kpi-box" style="border-color:#10b981;">
+              <div class="kpi-k">30 万步独立蒙特卡洛误差</div>
+              <div class="kpi-v green">0.39% <span style="font-size:22px;color:#cbd5e1;">(2.701 vs 2.690)</span></div>
+            </div>
+            <div class="kpi-box" style="border-color:#38bdf8;">
+              <div class="kpi-k">极端沉底黑盒相变点</div>
+              <div class="kpi-v blue" style="font-size:32px;">α ≤ 0.05 时门槛跳至 ≥300</div>
+            </div>
+            <div class="kpi-box" style="border-color:#ef4444;background:rgba(239,68,68,0.12);">
+              <div class="kpi-k" style="color:#fca5a5;">1024态元宝估值 (vs 200元宝/筹)</div>
+              <div class="kpi-v red">58~71 元宝 <span style="font-size:22px;">(ROI 30%)</span></div>
+            </div>
+          </div>
+          <div style="font-size:23px;line-height:1.5;color:#e2e8f0;background:#1e293b;padding:18px;border-radius:14px;">
+            校尉将印 1:1 换玉筹回血可再升 <span class="hl">+4.43%</span>（2.820 币/净筹）；200 元宝直购回本需 1 币 ≥ 66.38 元宝！
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 幕6: 开源计算器演示 -->
+    <div class="scene" id="S6_OPENSOURCE_OUTRO">
+      <div class="s6-wrap">
+        <div class="mock-ui">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+            <span style="font-size:30px;font-weight:900;color:#fde68a;">锦盒藏珍 · 在线决策计算器</span>
+            <span style="font-size:20px;color:#6ee7b7;font-weight:800;">λ* = 2.701 币/筹</span>
+          </div>
+          <div style="font-size:22px;color:#94a3b8;">① 当前刷新费</div>
+          <div class="mock-btn-row">
+            <div class="m-btn">1筹</div><div class="m-btn">2筹</div>
+            <div class="m-btn act">3筹</div><div class="m-btn">4筹</div><div class="m-btn">5筹</div>
+          </div>
+          <div style="font-size:22px;color:#94a3b8;">② 盒内奖励（无大奖，仅 50 币 × 1）</div>
+          <div class="mock-btn-row">
+            <div class="m-btn act">无大额币</div><div class="m-btn act" style="border-color:#10b981;color:#6ee7b7;">50币 × 1</div>
+            <div class="m-btn">未开抽预览</div>
+          </div>
+          <div class="mock-res">
+            <div style="font-size:22px;color:#6ee7b7;font-weight:800;">MDP 精确决策输出</div>
+            <div style="font-size:44px;font-weight:900;color:#fff;margin:8px 0;">✅ 立刻开盒！（抽3抽洗刷费）</div>
+            <div style="font-size:23px;color:#cbd5e1;">净胜继续刷新 +1.00 币 · 仓库5000筹把握度一键可查</div>
+          </div>
+        </div>
+
+        <div class="card" style="height:100%;display:flex;flex-direction:column;justify-content:center;gap:24px;">
+          <div class="h-title" style="margin-bottom:0;">完全开源 · 置顶评论直接点</div>
+          <div class="kpi-box">
+            <div class="kpi-k">在线计算器（零广告 · 手机/电脑即开即用）</div>
+            <div class="kpi-v mono" style="font-size:24px;color:#34d399;word-break:break-all;">liyan1775.github.io/sgs-jinhe-cangzhen-mdp</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-k">GitHub 开源仓库（MIT 协议 · Python 全套源码）</div>
+            <div class="kpi-v mono" style="font-size:24px;color:#38bdf8;word-break:break-all;">github.com/liyan1775/sgs-jinhe-cangzhen-mdp</div>
+          </div>
+          <div style="font-size:28px;font-weight:800;color:#fde68a;text-align:center;">
+            觉得有用的兄弟点赞三连支持！评论区报出你的玉筹数 👇
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部大字幕 -->
+  <div class="sub-wrap">
+    <div class="sub-box" id="sub-box">加载中...</div>
+  </div>
+
+<script>
+const TL = window.TIMELINE || { duration: 310, scenes: [], lines: [] };
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const ease = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+
+function esc(s) {
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function formatSub(line) {
+  if (!line) return "";
+  let txt = esc(line.text);
+  for (const kw of (line.hl || [])) {
+    const e = esc(kw);
+    txt = txt.replace(e, `<span class="hl">${e}</span>`);
+  }
+  return txt;
+}
+
+// 初始化幕2 10格卡片
+const s2CellsEl = document.getElementById("s2-grid-cells");
+function renderS2Grid(mode) {
+  const items = mode === "jackpot"
+    ? ["400币*", "50币", "将印", "皮肤", "毛笔", "夺宝", "手气", "换将", "点将", "菜篮"]
+    : ["50币*", "将印", "皮肤", "毛笔", "夺宝", "手气", "换将", "点将", "菜篮", "菜篮"];
+  s2CellsEl.innerHTML = items.map((it, idx) => {
+    let cls = "ten-cell";
+    if (mode === "jackpot" && idx === 0) cls += " jackpot";
+    else if (it.includes("50币")) cls += " c50";
+    return `<div class="${cls}">${it.replace("*","")}</div>`;
+  }).join("");
+}
+renderS2Grid("c50");
+
+// ======================================================
+// Canvas 绘图函数（幕3 / 幕4 / 幕5）
+// ======================================================
+function drawS3(p) {
+  const cv = document.getElementById("c-s3"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+
+  ctx.fillStyle = "#fde68a"; ctx.font = "900 32px 'Microsoft YaHei'";
+  ctx.fillText("单步等效命中成本 Dk = (11-k)·ck 与追奖期望 Ek", 44, 54);
+
+  const D = [20,36,48,56,60,60,60,60,40,20];
+  const E = [46.0,48.89,50.5,50.86,50.0,48.0,45.0,40.0,30.0,20.0];
+  const C = [2,4,6,8,10,12,15,20,20,20];
+  const ox = 84, oy = 700, gw = 1040, gh = 540;
+
+  // 背景高亮区：前3抽禁区 + 5~8抽60平台
+  const colW = gw / 10;
+  ctx.fillStyle = "rgba(239,68,68,0.12)";
+  ctx.fillRect(ox, oy - gh, colW * 3, gh);
+  ctx.fillStyle = "rgba(245,158,11,0.14)";
+  ctx.fillRect(ox + colW * 4, oy - gh, colW * 4, gh);
+
+  ctx.fillStyle = "#fca5a5"; ctx.font = "700 20px 'Microsoft YaHei'";
+  ctx.fillText("前3抽禁区(必抽12筹)", ox + 42, oy - gh + 32);
+  ctx.fillStyle = "#fcd34d";
+  ctx.fillText("60-60-60-60 恒定平台", ox + colW * 4 + 90, oy - gh + 32);
+
+  // 网格
+  ctx.strokeStyle = "rgba(148,163,184,0.16)"; ctx.lineWidth = 1.5;
+  for (let yv = 0; yv <= 60; yv += 20) {
+    const yy = oy - (yv / 68) * gh;
+    ctx.beginPath(); ctx.moveTo(ox, yy); ctx.lineTo(ox + gw, yy); ctx.stroke();
+    ctx.fillStyle = "#94a3b8"; ctx.font = "700 20px Consolas";
+    ctx.fillText(String(yv), ox - 40, yy + 7);
+  }
+
+  // 柱子 D_k
+  const barProg = ease(p / 0.55);
+  for (let i = 0; i < 10; i++) {
+    const x = ox + i * colW + 18, w = colW - 36;
+    const val = D[i] * clamp(barProg * 10 - i * 0.55, 0, 1);
+    const h = (val / 68) * gh;
+    const isPlat = (i >= 4 && i <= 7);
+    ctx.fillStyle = isPlat ? "#f59e0b" : "#475569";
+    ctx.fillRect(x, oy - h, w, h);
+    if (h > 10) {
+      ctx.fillStyle = isPlat ? "#fde68a" : "#e2e8f0";
+      ctx.font = "900 22px Consolas";
+      ctx.textAlign = "center";
+      ctx.fillText(String(D[i]), x + w / 2, oy - h - 10);
+    }
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 20px 'Microsoft YaHei'";
+    ctx.fillText(`第${i+1}抽`, x + w / 2, oy + 32);
+    ctx.fillStyle = "#64748b"; ctx.font = "700 18px Consolas";
+    ctx.fillText(`(${C[i]}筹)`, x + w / 2, oy + 58);
+    ctx.textAlign = "left";
+  }
+
+  // 蓝色 E_k 曲线 (k=4..10 重点高亮)
+  const lineProg = ease((p - 0.45) / 0.42);
+  if (lineProg > 0) {
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 5;
+    ctx.beginPath();
+    const maxI = Math.floor(3 + lineProg * 6.99);
+    for (let i = 3; i <= maxI; i++) {
+      const cx = ox + i * colW + colW / 2;
+      const cy = oy - (E[i] / 68) * gh;
+      if (i === 3) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+    }
+    ctx.stroke();
+
+    for (let i = 3; i <= maxI; i++) {
+      const cx = ox + i * colW + colW / 2;
+      const cy = oy - (E[i] / 68) * gh;
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#bae6fd"; ctx.font = "900 20px Consolas"; ctx.textAlign = "center";
+      ctx.fillText(E[i].toFixed(1), cx, cy + 28);
+      ctx.textAlign = "left";
+    }
+  }
+}
+
+function drawS4(p) {
+  const cv = document.getElementById("c-s4"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+
+  ctx.fillStyle = "#fde68a"; ctx.font = "900 32px 'Microsoft YaHei'";
+  ctx.fillText("外层 5 状态刷新阶梯 MDP 与「借壳洗刷费」套利跃迁", 44, 54);
+
+  const V = [0.0, -5.02, -8.43, -10.31, -11.59];
+  const ref = [1, 2, 3, 4, 5];
+  const xs = [150, 360, 570, 780, 990];
+  const ny = 240;
+
+  // 状态节点 m=0..4
+  for (let m = 0; m < 5; m++) {
+    const x = xs[m];
+    const isLow = m <= 1;
+    const active = p > 0.45 && m >= 2;
+    ctx.fillStyle = active ? "rgba(16,185,129,0.22)" : "rgba(30,41,59,0.95)";
+    ctx.strokeStyle = active ? "#10b981" : (isLow ? "#38bdf8" : "#f59e0b");
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(x, ny, 62, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = "#fff"; ctx.font = "900 26px 'Microsoft YaHei'"; ctx.textAlign = "center";
+    ctx.fillText(`刷费 ${ref[m]} 筹`, x, ny - 6);
+    ctx.fillStyle = m === 0 ? "#6ee7b7" : "#fca5a5";
+    ctx.font = "700 21px Consolas";
+    ctx.fillText(`V=${V[m].toFixed(2)}`, x, ny + 26);
+    ctx.textAlign = "left";
+
+    if (m < 4) {
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(x + 66, ny); ctx.lineTo(xs[m + 1] - 66, ny); ctx.stroke();
+    }
+  }
+
+  // 重置回 m=0 弧线动画
+  if (p > 0.48) {
+    const ap = ease((p - 0.48) / 0.25);
+    ctx.strokeStyle = `rgba(16,185,129,${0.9 * ap})`; ctx.lineWidth = 4.5;
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath();
+    ctx.moveTo(xs[2], ny - 68);
+    ctx.quadraticCurveTo((xs[0] + xs[2]) / 2, 85, xs[0], ny - 68);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#6ee7b7"; ctx.font = "900 24px 'Microsoft YaHei'"; ctx.textAlign = "center";
+    ctx.fillText("开 ≥50 币盒抽 3 抽 → 刷费立即重置回 1 筹！", (xs[0] + xs[2]) / 2, 118);
+    ctx.textAlign = "left";
+  }
+
+  // 下方效率对比柱
+  const by = 720, maxH = 260;
+  const cmp = [
+    { name: "S3 死刷 ≥200 大奖", val: 1.808, col: "#38bdf8" },
+    { name: "S_simple 三行简明法则", val: 2.699, col: "#f59e0b" },
+    { name: "S* 精确 MDP 理论极值", val: 2.701, col: "#10b981" },
+  ];
+  const barP = ease((p - 0.25) / 0.5);
+  cmp.forEach((it, idx) => {
+    const x = 140 + idx * 330, w = 230;
+    const h = (it.val / 3.0) * maxH * barP;
+    ctx.fillStyle = it.col;
+    ctx.fillRect(x, by - h, w, h);
+    ctx.fillStyle = "#fff"; ctx.font = "900 32px Consolas"; ctx.textAlign = "center";
+    ctx.fillText(it.val.toFixed(3), x + w / 2, by - h - 14);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 22px 'Microsoft YaHei'";
+    ctx.fillText(it.name, x + w / 2, by + 36);
+    ctx.textAlign = "left";
+  });
+}
+
+function drawS5(p) {
+  const cv = document.getElementById("c-s5"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+
+  ctx.fillStyle = "#fde68a"; ctx.font = "900 32px 'Microsoft YaHei'";
+  ctx.fillText("黑盒权重沉底相变曲线 α ∈ [1.0, 0.05] & 蒙特卡洛验算", 44, 54);
+
+  const alphas = [1.0, 0.7, 0.5, 0.3, 0.2, 0.1, 0.05];
+  const lams = [2.701, 2.547, 2.420, 2.269, 2.182, 2.093, 2.054];
+  const ox = 110, oy = 470, gw = 960, gh = 330;
+
+  ctx.fillStyle = "rgba(239,68,68,0.14)";
+  ctx.fillRect(ox + gw * 0.85, oy - gh, gw * 0.15, gh);
+  ctx.fillStyle = "#fca5a5"; ctx.font = "700 20px 'Microsoft YaHei'";
+  ctx.fillText("相变区(≥300币)", ox + gw * 0.80, oy - gh + 28);
+
+  // 坐标轴
+  ctx.strokeStyle = "#475569"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(ox, oy - gh); ctx.lineTo(ox, oy); ctx.lineTo(ox + gw, oy); ctx.stroke();
+
+  const prog = ease(p / 0.65);
+  const cnt = Math.max(1, Math.floor(prog * alphas.length));
+  ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 5;
+  ctx.beginPath();
+  for (let i = 0; i < cnt; i++) {
+    const x = ox + (1.0 - alphas[i]) / 1.0 * (gw * 0.95);
+    const y = oy - (lams[i] - 1.8) / 1.1 * gh;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  for (let i = 0; i < cnt; i++) {
+    const x = ox + (1.0 - alphas[i]) / 1.0 * (gw * 0.95);
+    const y = oy - (lams[i] - 1.8) / 1.1 * gh;
+    ctx.fillStyle = i === alphas.length - 1 ? "#ef4444" : "#fbbf24";
+    ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fde68a"; ctx.font = "900 20px Consolas"; ctx.textAlign = "center";
+    ctx.fillText(lams[i].toFixed(2), x, y - 16);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "700 18px Consolas";
+    ctx.fillText(`α=${alphas[i]}`, x, oy + 28);
+    ctx.textAlign = "left";
+  }
+
+  // 下半区：7策略验证误差条 & 元宝ROI警戒
+  ctx.fillStyle = "#cbd5e1"; ctx.font = "900 26px 'Microsoft YaHei'";
+  ctx.fillText("30万步蒙特卡洛交叉验证误差（全部 < 0.85%）与元宝 ROI 对比", 44, 560);
+  const rows = [
+    ["S* 精确策略: 2.701 vs 2.690 (0.39%)", 0.98, "#10b981"],
+    ["S_simple 三行: 2.699 vs 2.706 (0.24%)", 0.98, "#f59e0b"],
+    ["200元宝直购玉筹 ROI: 仅 28.9% ~ 35.5% (血亏红线)", 0.33, "#ef4444"],
+  ];
+  rows.forEach(([txt, r, col], i) => {
+    const y = 605 + i * 62;
+    ctx.fillStyle = "#1e293b"; ctx.fillRect(44, y, 1080, 42);
+    ctx.fillStyle = col; ctx.fillRect(44, y, 1080 * r * ease((p - 0.35) / 0.5), 42);
+    ctx.fillStyle = "#fff"; ctx.font = "800 22px 'Microsoft YaHei'";
+    ctx.fillText(txt, 62, y + 29);
+  });
+}
+
+// ======================================================
+// 主时间驱动函数 window.setTime(t)
+// ======================================================
+window.setTime = function(t) {
+  // 1. 更新顶部章节条
+  let curScene = TL.scenes[0]?.id || "S1_HOOK";
+  let curSceneObj = TL.scenes[0];
+  for (const s of TL.scenes) {
+    const el = document.querySelector(`.chap[data-s="${s.id}"]`);
+    if (!el) continue;
+    const fill = el.querySelector(".chap-fill");
+    el.classList.remove("active", "done");
+    if (t >= s.end) {
+      el.classList.add("done");
+      fill.style.width = "100%";
+    } else if (t >= s.start) {
+      el.classList.add("active");
+      fill.style.width = `${clamp((t - s.start) / (s.end - s.start), 0, 1) * 100}%`;
+      curScene = s.id;
+      curSceneObj = s;
+    } else {
+      fill.style.width = "0%";
+    }
+  }
+
+  // 2. 切换当前幕 DOM
+  document.querySelectorAll(".scene").forEach(el => {
+    el.classList.toggle("active", el.id === curScene);
+  });
+
+  // 3. 更新字幕
+  let curLine = null;
+  for (const ln of TL.lines) {
+    if (t >= ln.start && t <= ln.end + 0.12) { curLine = ln; break; }
+  }
+  if (!curLine) {
+    for (let i = TL.lines.length - 1; i >= 0; i--) {
+      if (t >= TL.lines[i].start) { curLine = TL.lines[i]; break; }
+    }
+  }
+  document.getElementById("sub-box").innerHTML = formatSub(curLine);
+
+  // 4. 驱动当前幕内部动效
+  const sp = curSceneObj ? clamp((t - curSceneObj.start) / Math.max(0.1, curSceneObj.end - curSceneObj.start), 0, 1) : 0;
+  if (curScene === "S1_HOOK") {
+    const p1 = ease(sp / 0.35);
+    document.getElementById("s1-b1").style.height = `${Math.round(370 * p1)}px`;
+    document.getElementById("s1-b2").style.height = `${Math.round(53 * p1)}px`;
+    document.getElementById("s1-st1").style.opacity = clamp((sp - 0.45) * 6, 0, 1);
+    document.getElementById("s1-st2").style.opacity = clamp((sp - 0.62) * 6, 0, 1);
+  } else if (curScene === "S2_CHEATSHEET") {
+    document.getElementById("s2-r1").classList.toggle("on", sp >= 0.08);
+    document.getElementById("s2-r2").classList.toggle("on", sp >= 0.34);
+    document.getElementById("s2-r3").classList.toggle("on", sp >= 0.60);
+    if (sp < 0.35) {
+      renderS2Grid("c50");
+      document.getElementById("s2-box-desc").textContent = "场景演示：连刷至 3 筹 · 遇「50币×1」普通盒";
+      document.getElementById("s2-verdict-txt").textContent = "开盒抽 3 抽（12筹）洗刷费重置回 1 筹！";
+    } else {
+      renderS2Grid("jackpot");
+      document.getElementById("s2-box-desc").textContent = "场景演示：刷出组二「400币」大奖盒";
+      document.getElementById("s2-verdict-txt").textContent = "坚决追到 400 币出货立刻停手！";
+    }
+  } else if (curScene === "S3_BANGBANG") {
+    drawS3(sp);
+  } else if (curScene === "S4_MDP_RESET") {
+    drawS4(sp);
+  } else if (curScene === "S5_VERIFY_ROI") {
+    drawS5(sp);
+  }
+};
+
+window.setTime(0);
+</script>
+</body>
+</html>
