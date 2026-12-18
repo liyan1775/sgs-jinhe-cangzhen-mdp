@@ -3,139 +3,120 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>锦盒藏珍 · 精确最优决策计算器 | 三国杀OL 2026冬至</title>
+<title>锦盒藏珍 v1.1 · 实机校准最优决策计算器 | 三国杀OL 2026冬至</title>
 <style>
   :root {
-    --bg: #0b1120;
-    --bg-card: #111827;
-    --bg-soft: #1e293b;
-    --border: #273549;
-    --gold: #f59e0b;
-    --gold-light: #fcd34d;
-    --emerald: #10b981;
-    --blue: #38bdf8;
-    --red: #ef4444;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
+    --bg: #0b1120; --bg-card: #111827; --bg-soft: #1e293b; --border: #273549;
+    --gold: #f59e0b; --gold-light: #fcd34d; --emerald: #10b981; --blue: #38bdf8;
+    --red: #ef4444; --text: #f1f5f9; --muted: #94a3b8;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0;
-    background: radial-gradient(circle at 20% 0%, #172554 0%, #0b1120 55%);
-    color: var(--text);
-    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
-    line-height: 1.55;
-    min-height: 100vh;
+    margin: 0; background: radial-gradient(circle at 20% 0%, #172554 0%, #0b1120 55%);
+    color: var(--text); font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    line-height: 1.55; min-height: 100vh;
   }
-  .container { max-width: 1060px; margin: 0 auto; padding: 20px 16px 56px; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 20px 16px 56px; }
   .hero {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 14px; padding: 20px 22px; border-radius: 16px;
-    background: linear-gradient(135deg, rgba(30,41,59,0.92), rgba(15,23,42,0.96));
-    border: 1px solid rgba(245,158,11,0.35);
-    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
-    margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 20px 22px; border-radius: 16px;
+    background: linear-gradient(135deg, rgba(30,41,59,0.94), rgba(15,23,42,0.98));
+    border: 1px solid rgba(245,158,11,0.38); box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    margin-bottom: 14px;
   }
   .hero h1 {
-    margin: 0 0 4px; font-size: 22px; font-weight: 800;
+    margin: 0 0 4px; font-size: 21px; font-weight: 800;
     background: linear-gradient(90deg, #fde68a, #f59e0b);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .hero p { margin: 0; font-size: 13px; color: var(--muted); }
+  .hero p { margin: 0; font-size: 12.8px; color: var(--muted); }
   .badges { display: flex; flex-wrap: wrap; gap: 8px; }
   .badge {
     font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
     background: rgba(16,185,129,0.14); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35);
   }
   .badge.gold { background: rgba(245,158,11,0.14); color: #fcd34d; border-color: rgba(245,158,11,0.35); }
+  .note-bar {
+    font-size: 12.5px; color: #fde68a; background: rgba(245,158,11,0.1);
+    border: 1px solid rgba(245,158,11,0.3); border-radius: 10px; padding: 9px 14px; margin-bottom: 14px;
+  }
   .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
   .tab-btn {
     border: 1px solid var(--border); background: var(--bg-card); color: var(--muted);
     padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;
-    transition: all .15s;
   }
-  .tab-btn.active {
-    background: linear-gradient(135deg, #d97706, #b45309); color: #fff; border-color: #f59e0b;
-    box-shadow: 0 4px 14px rgba(245,158,11,0.28);
-  }
+  .tab-btn.active { background: linear-gradient(135deg, #d97706, #b45309); color: #fff; border-color: #f59e0b; }
   .panel { display: none; }
   .panel.active { display: block; }
   .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; }
-  @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+  @media (max-width: 840px) { .grid-2 { grid-template-columns: 1fr; } }
   .card {
     background: rgba(17,24,39,0.92); border: 1px solid var(--border);
     border-radius: 14px; padding: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
   }
   .card h2 {
-    margin: 0 0 14px; font-size: 15.5px; color: var(--gold-light);
-    display: flex; align-items: center; justify-content: space-between;
+    margin: 0 0 12px; font-size: 15.5px; color: var(--gold-light);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
   }
-  .field-group { margin-bottom: 15px; }
+  .field-group { margin-bottom: 14px; }
   .field-label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 7px; font-weight: 600; }
   .btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
   .opt-btn {
     border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
-    padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
-    transition: all .12s;
+    padding: 7px 12px; border-radius: 8px; font-size: 12.8px; font-weight: 600; cursor: pointer;
   }
-  .opt-btn:hover { border-color: var(--gold); }
-  .opt-btn.active {
-    background: rgba(245,158,11,0.2); border-color: var(--gold); color: #fde68a;
-  }
-  .opt-btn.blue.active { background: rgba(56,189,248,0.2); border-color: var(--blue); color: #bae6fd; }
-  .opt-btn.red.active { background: rgba(239,68,68,0.2); border-color: var(--red); color: #fecaca; }
+  .opt-btn.active { background: rgba(245,158,11,0.22); border-color: var(--gold); color: #fde68a; }
+  .opt-btn.green.active { background: rgba(16,185,129,0.22); border-color: var(--emerald); color: #6ee7b7; }
+  .opt-btn.red.active { background: rgba(239,68,68,0.22); border-color: var(--red); color: #fecaca; }
 
   .verdict-box {
-    border-radius: 14px; padding: 20px; text-align: center; margin-bottom: 14px;
+    border-radius: 14px; padding: 18px; text-align: center; margin-bottom: 14px;
     border: 2px solid var(--emerald); background: rgba(16,185,129,0.1);
-    transition: all .2s;
   }
   .verdict-box.refresh { border-color: var(--blue); background: rgba(56,189,248,0.1); }
   .verdict-box.chase { border-color: var(--gold); background: rgba(245,158,11,0.12); }
   .verdict-box.stop { border-color: var(--red); background: rgba(239,68,68,0.12); }
-  .verdict-tag { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.9; text-transform: uppercase; }
-  .verdict-main { font-size: 28px; font-weight: 900; margin: 6px 0; }
-  .verdict-sub { font-size: 13.5px; color: #e2e8f0; }
+  .verdict-tag { font-size: 12px; font-weight: 700; opacity: 0.9; letter-spacing: 0.06em; }
+  .verdict-main { font-size: 26px; font-weight: 900; margin: 6px 0; }
+  .verdict-sub { font-size: 13px; color: #e2e8f0; }
 
   .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
-  .stat-item {
-    background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
-  }
-  .stat-k { font-size: 12px; color: var(--muted); }
-  .stat-v { font-size: 18px; font-weight: 800; color: #fff; margin-top: 2px; }
+  .stat-item { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .stat-k { font-size: 11.8px; color: var(--muted); }
+  .stat-v { font-size: 17.5px; font-weight: 800; color: #fff; margin-top: 2px; }
   .stat-v.gold { color: var(--gold-light); }
   .stat-v.green { color: #6ee7b7; }
+  .stat-v.blue { color: #7dd3fc; }
 
   .explain-box {
-    background: rgba(30,41,59,0.65); border-left: 3px solid var(--gold);
-    padding: 10px 12px; border-radius: 6px; font-size: 13px; color: #cbd5e1;
+    background: rgba(30,41,59,0.68); border-left: 3px solid var(--gold);
+    padding: 10px 12px; border-radius: 6px; font-size: 12.8px; color: #cbd5e1;
   }
-
-  .inv-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .inv-table th, .inv-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
-  .inv-table th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 7px 5px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { color: var(--muted); font-size: 11.8px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .inv-input {
-    width: 96px; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border);
+    width: 86px; padding: 5px 7px; border-radius: 6px; border: 1px solid var(--border);
     background: #0f172a; color: #fff; font-size: 13px; font-weight: 700;
   }
-  .inv-input:focus { outline: none; border-color: var(--gold); }
+  .warn-tag { color: #fca5a5; font-size: 11px; }
   .pill-btn {
     padding: 4px 9px; font-size: 12px; border-radius: 6px; border: 1px solid var(--border);
     background: var(--bg-soft); color: var(--gold-light); cursor: pointer;
   }
-  .progress-bar-wrap {
-    height: 14px; background: #0f172a; border-radius: 999px; overflow: hidden;
-    border: 1px solid var(--border); margin: 10px 0;
+  .pct-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
+  @media (max-width: 600px) { .pct-grid { grid-template-columns: repeat(3, 1fr); } }
+  .pct-cell {
+    background: #0f172a; border: 1px solid var(--border); border-radius: 8px; padding: 7px 4px; text-align: center;
   }
-  .progress-bar-fill {
-    height: 100%; background: linear-gradient(90deg, #f59e0b, #10b981); transition: width .25s;
-  }
-  .theorem-card { margin-bottom: 14px; }
+  .pct-cell .pk { font-size: 11px; color: var(--muted); }
+  .pct-cell .pv { font-size: 14px; font-weight: 800; color: #fff; }
   .bar-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 12.5px; }
-  .bar-label { width: 54px; color: var(--muted); font-weight: 700; }
-  .bar-track { flex: 1; height: 18px; background: #0f172a; border-radius: 5px; overflow: hidden; position: relative; }
+  .bar-label { width: 52px; color: var(--muted); font-weight: 700; }
+  .bar-track { flex: 1; height: 18px; background: #0f172a; border-radius: 5px; overflow: hidden; }
   .bar-val { height: 100%; border-radius: 5px; }
-  .footer { text-align: center; margin-top: 28px; font-size: 12.5px; color: var(--muted); }
+  .footer { text-align: center; margin-top: 26px; font-size: 12.5px; color: var(--muted); }
   .footer a { color: var(--gold-light); text-decoration: none; }
 </style>
 </head>
@@ -143,40 +124,45 @@
 <div class="container">
   <div class="hero">
     <div>
-      <h1>《三国杀OL》锦盒藏珍 · 精确最优决策计算器</h1>
-      <p>内置实时双层 MDP + 最优停时 + Dinkelbach 精确求解引擎 · 纯前端本地运行（2026冬至版）</p>
+      <h1>《三国杀OL》锦盒藏珍 · 实机校准决策计算器 v1.1</h1>
+      <p>默认已实锤 <b>R1b 口径</b>（满 3 抽弃盒重置刷费为 1 筹、换新盒扣 1 筹）· 内置全币沉底精确 MDP 引擎</p>
     </div>
     <div class="badges">
-      <span class="badge">理论极值 2.701 币/筹</span>
-      <span class="badge gold">较无脑全清省 85.9%</span>
+      <span class="badge">官网均匀 λ* = 2.579</span>
+      <span class="badge gold">实盘校准 λ* = 1.722</span>
     </div>
+  </div>
+
+  <div class="note-bar">
+    📌 <b>v1.1 实测校准公告：</b>经 4 张实机截图证实弃盒重置刷费为 1 筹（R1b）；综合 3 份大样本（8,564 筹 → 15,950 币，均值 1.862 币/筹），<b>已新增「全币沉底 (α_all=0.30)」与完整 P10~P95 欧非概率分布</b>！<b>灵气（不可再生）与夺宝重置券（难攒）请谨慎兑换。</b>
   </div>
 
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('tab-live', this)">1. 实时开盒 / 追停裁判</button>
-    <button class="tab-btn" onclick="switchTab('tab-budget', this)">2. 仓库存货兑换 & 保底测算</button>
-    <button class="tab-btn" onclick="switchTab('tab-theory', this)">3. 两大反直觉定理图解</button>
+    <button class="tab-btn" onclick="switchTab('tab-budget', this)">2. 存货测算 & 欧非概率分布</button>
+    <button class="tab-btn" onclick="switchTab('tab-theory', this)">3. 两大定理 & 实盘拟合</button>
   </div>
 
-  <!-- TAB 1: LIVE DECIDER -->
+  <!-- TAB 1 -->
   <div id="tab-live" class="panel active">
     <div class="grid-2">
       <div class="card">
         <h2>
           <span>输入当前游戏内锦盒状态</span>
-          <span id="solver-lam-badge" style="font-size:12px;color:#6ee7b7;font-weight:700;">λ* = 2.701 币/筹</span>
+          <span id="solver-lam-badge" style="font-size:12px;color:#6ee7b7;font-weight:700;">λ* = 2.579 币/筹</span>
         </h2>
 
         <div class="field-group">
-          <span class="field-label">模型参数（可切换检验黑盒沉底效应）</span>
+          <span class="field-label">模型档位（全币权重 α_all：连 50 币一起压权）</span>
           <div class="btn-row" id="grp-alpha">
-            <button class="opt-btn active" data-val="1.0" onclick="setParam('alpha', 1.0, this)">正常均匀概率 (α=1.0)</button>
-            <button class="opt-btn red" data-val="0.05" onclick="setParam('alpha', 0.05, this)">极端沉底黑盒 (α=0.05)</button>
+            <button class="opt-btn green active" onclick="setParam('alpha', 1.0, this)">官网均匀 (α=1.00)</button>
+            <button class="opt-btn" onclick="setParam('alpha', 0.30, this)">实盘校准 (α=0.30)</button>
+            <button class="opt-btn red" onclick="setParam('alpha', 0.05, this)">极端沉底 (α=0.05)</button>
           </div>
         </div>
 
         <div class="field-group">
-          <span class="field-label">① 当前界面“刷新”需要消耗多少玉筹？</span>
+          <span class="field-label">① 当前“刷新奖励”按钮需要多少玉筹？</span>
           <div class="btn-row" id="grp-m">
             <button class="opt-btn active" onclick="setParam('m', 0, this)">免费 / 1 筹</button>
             <button class="opt-btn" onclick="setParam('m', 1, this)">2 筹</button>
@@ -187,9 +173,9 @@
         </div>
 
         <div class="field-group">
-          <span class="field-label">② 盒内是否有大额【藏珍币】（组一/二/三格）？</span>
+          <span class="field-label">② 盒内是否有大额【藏珍币】（组一/二/三）？</span>
           <div class="btn-row" id="grp-J">
-            <button class="opt-btn active" onclick="setParam('J', 0, this)">无大额币 (仅基础/非币道具)</button>
+            <button class="opt-btn active" onclick="setParam('J', 0, this)">无大额币</button>
             <button class="opt-btn" onclick="setParam('J', 100, this)">100</button>
             <button class="opt-btn" onclick="setParam('J', 200, this)">200</button>
             <button class="opt-btn" onclick="setParam('J', 300, this)">300</button>
@@ -203,7 +189,7 @@
         </div>
 
         <div class="field-group">
-          <span class="field-label">③ 当前盒内剩余（或初始）还有几个【藏珍币×50】？</span>
+          <span class="field-label">③ 当前未翻开格子里还有几个【藏珍币×50】？</span>
           <div class="btn-row" id="grp-n50">
             <button class="opt-btn active" onclick="setParam('n50', 0, this)">0 个</button>
             <button class="opt-btn" onclick="setParam('n50', 1, this)">1 个</button>
@@ -230,13 +216,13 @@
           <span class="field-label">⑤ 上述大额【藏珍币】还在未翻开的格子里吗？</span>
           <div class="btn-row" id="grp-jrem">
             <button class="opt-btn active" onclick="setParam('jrem', 1, this)">还在盒内 (未出货)</button>
-            <button class="opt-btn blue" onclick="setParam('jrem', 0, this)">已经抽到手了！</button>
+            <button class="opt-btn" onclick="setParam('jrem', 0, this)">已经抽到手了！</button>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <h2><span>MDP 精确决策输出</span><span style="font-size:12px;color:var(--muted);">实时计算</span></h2>
+        <h2><span>R1b 精确决策输出</span><span style="font-size:12px;color:var(--muted);">实时 DP</span></h2>
         <div id="verdict-box" class="verdict-box">
           <div id="verdict-tag" class="verdict-tag">ACTION</div>
           <div id="verdict-main" class="verdict-main">--</div>
@@ -244,22 +230,10 @@
         </div>
 
         <div class="stat-grid">
-          <div class="stat-item">
-            <div class="stat-k">本操作预期还能拿多少币</div>
-            <div id="stat-er" class="stat-v gold">--</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-k">本操作预期还将消耗玉筹</div>
-            <div id="stat-ec" class="stat-v">--</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-k">本决策净优势 U(B)（相对继续刷）</div>
-            <div id="stat-u" class="stat-v green">--</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-k">当前全盘最优稳态基准 λ*</div>
-            <div id="stat-lam" class="stat-v">--</div>
-          </div>
+          <div class="stat-item"><div class="stat-k">预期还能拿多少币</div><div id="stat-er" class="stat-v gold">--</div></div>
+          <div class="stat-item"><div class="stat-k">预期还将消耗玉筹(含重置1筹)</div><div id="stat-ec" class="stat-v">--</div></div>
+          <div class="stat-item"><div class="stat-k">净优势 U（相对另一选项）</div><div id="stat-u" class="stat-v green">--</div></div>
+          <div class="stat-item"><div class="stat-k">当前档位稳态基准 λ*</div><div id="stat-lam" class="stat-v blue">--</div></div>
         </div>
 
         <div id="explain-box" class="explain-box"></div>
@@ -267,188 +241,155 @@
     </div>
   </div>
 
-  <!-- TAB 2: INVENTORY & TARGET BUDGET -->
+  <!-- TAB 2 -->
   <div id="tab-budget" class="panel">
     <div class="grid-2">
       <div class="card">
         <h2>
-          <span>仓库存货换玉筹计算（非元宝上限 5,000 筹）</span>
-          <button class="pill-btn" onclick="fillMaxPreset()">一键填满 5,000 筹</button>
+          <span>仓库存货换玉筹（上限 5,000 筹）</span>
+          <button class="pill-btn" onclick="fillOverflowPreset()">仅填溢出安全项</button>
         </h2>
-        <table class="inv-table">
-          <thead><tr><th>道具（推荐排序）</th><th>兑换比</th><th>你的数量</th><th>可换玉筹</th></tr></thead>
+        <table>
+          <thead><tr><th>道具（已修正稀缺提示）</th><th>兑换比</th><th>你的数量</th><th class="num">可换筹</th></tr></thead>
           <tbody id="inv-tbody"></tbody>
         </table>
-        <div style="margin-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <div style="margin-top:12px;">
           <label style="font-size:13px;color:var(--muted);">已有/额外玉筹：
             <input id="extra-yc" class="inv-input" type="number" min="0" value="0" oninput="recalcBudget()" />
-          </label>
-          <label style="font-size:13px;color:var(--muted);">
-            <input id="chk-recycle" type="checkbox" checked onchange="recalcBudget()" />
-            计入盒内校尉将印 1:1 回血 (+4.4%)
           </label>
         </div>
       </div>
 
       <div class="card">
-        <h2><span>目标达成概率与省钱测算</span></h2>
+        <h2><span>双情景欧非概率分布 & 把握度</span></h2>
         <div class="field-group">
-          <span class="field-label">选择你的藏珍币目标：</span>
+          <span class="field-label">选择目标藏珍币：</span>
           <div class="btn-row">
-            <button class="opt-btn" onclick="setTarget(400, this)">400 币 (40龙珠)</button>
-            <button class="opt-btn active" onclick="setTarget(1000, this)">1000 币 (皮肤/7选1)</button>
-            <button class="opt-btn" onclick="setTarget(1200, this)">1200 币 (界马超动态)</button>
-            <button class="opt-btn" onclick="setTarget(10000, this)">10000 币 (4选1高阶动态)</button>
+            <button class="opt-btn" onclick="setTarget(400, this)">400 币</button>
+            <button class="opt-btn active" onclick="setTarget(1000, this)">1,000 币</button>
+            <button class="opt-btn" onclick="setTarget(1200, this)">1,200 币</button>
+            <button class="opt-btn" onclick="setTarget(10000, this)">10,000 币</button>
           </div>
-          <div style="margin-top:8px;">
-            <span style="font-size:12.5px;color:var(--muted);">自定义目标币：</span>
+          <div style="margin-top:8px;font-size:12.5px;color:var(--muted);">自定义目标：
             <input id="custom-target" class="inv-input" type="number" min="50" step="50" value="1000" oninput="recalcBudget()" />
           </div>
         </div>
 
         <div class="stat-grid">
-          <div class="stat-item">
-            <div class="stat-k">你当前可用总玉筹</div>
-            <div id="bud-total-yc" class="stat-v gold">0 筹</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-k">目标达成概率（用最优策略）</div>
-            <div id="bud-prob" class="stat-v green">--%</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-k">最优策略期望需要 / P90稳妥</div>
-            <div id="bud-need" class="stat-v">--</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-k">相比无脑全清省下玉筹</div>
-            <div id="bud-save" class="stat-v gold">--</div>
-          </div>
+          <div class="stat-item"><div class="stat-k">你当前可用总玉筹</div><div id="bud-total-yc" class="stat-v gold">0 筹</div></div>
+          <div class="stat-item"><div class="stat-k">达成把握（均匀 / 实盘沉底）</div><div id="bud-probs" class="stat-v green">-- / --</div></div>
         </div>
 
-        <div style="font-size:12.5px;color:var(--muted);">达成把握度进度条</div>
-        <div class="progress-bar-wrap"><div id="bud-bar" class="progress-bar-fill" style="width:0%"></div></div>
-        <div id="bud-advice" class="explain-box" style="margin-top:10px;"></div>
+        <div style="font-size:12.5px;color:#6ee7b7;font-weight:700;margin-top:10px;">情景 A：官网均匀基准 (R1b, α=1.00) 玉筹需求分位数</div>
+        <div id="pct-uniform" class="pct-grid"></div>
+
+        <div style="font-size:12.5px;color:#fcd34d;font-weight:700;margin-top:14px;">情景 B：实盘校准·全币沉底 (R1b, α_all=0.30) 玉筹需求分位数</div>
+        <div id="pct-cal" class="pct-grid"></div>
+
+        <div id="bud-advice" class="explain-box" style="margin-top:14px;"></div>
       </div>
     </div>
   </div>
 
-  <!-- TAB 3: THEORY -->
+  <!-- TAB 3 -->
   <div id="tab-theory" class="panel">
-    <div class="card theorem-card">
-      <h2>定理一：二元追停定理 — 为什么第 5~8 抽出现「60-60-60-60」恒定平台？</h2>
-      <p style="font-size:13.5px;color:#cbd5e1;margin-top:0;">
-        单盒 10 格费用 <code>[2, 4, 6, 8, 10, 12, 15, 20, 20, 20]</code>。每抽单步等效命中成本 <code>D_k = (11-k)·c_k</code> 恰好在第 5~8 抽锁死在 <b>60 筹平台</b>，导致熬过第 3 抽后继续追到出货的期望残余成本 <code>E_k</code> 严格递减（<code>50.9 → 50 → 48 → 45 → 40 → 30 → 20</code>）。所以 <b>“抽 5 抽止损”在数学上被严格碾压</b>：要么第 3 抽立刻停手，要么追到出货！
+    <div class="card" style="margin-bottom:14px;">
+      <h2>定理一：60-60-60-60 平台（全沉底谱段依然成立）</h2>
+      <p style="font-size:13px;color:#cbd5e1;margin-top:0;">
+        即使所有藏珍币（含 50 币）抽中权重被压低 20 倍（<code>α_all = 0.05</code>），<code>D_k = (11-k)·c_k</code> 的 60 平台结构依然让 <b>单格 ≥200 币大奖在熬过前 3 抽后坚决追到底</b>（全部为 <code>DRAW</code>）。
       </p>
       <div id="dk-bars"></div>
     </div>
-    <div class="card theorem-card">
-      <h2>定理二：刷费阶梯重置套利 — 为什么连刷 3 筹后必须开「50 币盒」？</h2>
-      <p style="font-size:13.5px;color:#cbd5e1;margin:0;">
-        死刷 ≥200 大奖的常规攻略效率只有 <b>1.808 币/筹</b>。外层 5 状态 MDP 求解出刷新阶梯相对势能 <code>V = [0, -5.02, -8.43, -10.31, -11.59]</code>：当刷费升至 3~5 筹时，借一个含 50 币的普通盒抽 3 抽（12 筹）就能把刷费<b>重置回 1 筹</b>并顺走期望 15 币，整体效率直接暴涨 <b>+49.4%</b> 达到 <b>2.701 币/筹</b>！
-      </p>
+    <div class="card">
+      <h2>3 份玩家实盘样本对照（合计 8,564 筹 → 15,950 币，均值 1.862 币/筹）</h2>
+      <table>
+        <thead><tr><th>样本来源</th><th class="num">消耗玉筹</th><th class="num">产出藏珍币</th><th class="num">效率 (币/筹)</th><th>模型定位</th></tr></thead>
+        <tbody>
+          <tr><td>@敌法玛吉纳（评论区）</td><td class="num">4,000</td><td class="num">6,500</td><td class="num"><b>1.625</b></td><td>接近 α_all=0.25 沉底均值</td></tr>
+          <tr><td>UP主（暗影冲到死·截图核验）</td><td class="num">584</td><td class="num">1,000</td><td class="num"><b>1.712</b></td><td>吻合 α_all=0.30 沉底均值 / 均匀P91</td></tr>
+          <tr><td>@平明客（评论区）</td><td class="num">3,980</td><td class="num">8,450</td><td class="num"><b>2.123</b></td><td>吻合仅大奖沉底或 α_all≈0.55</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
   <div class="footer">
-    开源仓库：<a href="https://github.com/liyan1775/sgs-jinhe-cangzhen-mdp" target="_blank">github.com/liyan1775/sgs-jinhe-cangzhen-mdp</a> · MIT License · 纯数学研究与玩家工具，严禁倒卖
+    开源仓库：<a href="https://github.com/liyan1775/sgs-jinhe-cangzhen-mdp" target="_blank">github.com/liyan1775/sgs-jinhe-cangzhen-mdp</a> · MIT License · v1.1 实机校准版
   </div>
 </div>
 
 <script>
-// ============================================================
-// 1. 精确同构 JS 双层 MDP + Dinkelbach 求解器
-// ============================================================
 const DRAW_COSTS = [2, 4, 6, 8, 10, 12, 15, 20, 20, 20];
 const REF_COSTS = [1, 2, 3, 4, 5];
 const P50 = 10 / 103;
 
+// 精确 N=2,500 蒙特卡洛分位数表 (来自 results_summary.json)
+const EXACT_DIST = {
+  uniform: {
+    400:   { mean: 187.2, std: 90, p10: 80, p25: 122, p50: 178, p75: 242, p90: 307, p95: 346 },
+    1000:  { mean: 423.0, std: 136, p10: 252, p25: 326, p50: 414, p75: 512, p90: 603, p95: 659 },
+    1200:  { mean: 501.7, std: 149, p10: 317, p25: 395, p50: 492, p75: 599, p90: 689, p95: 767 },
+    10000: { mean: 3917.1, std: 432, p10: 3368, p25: 3630, p50: 3911, p75: 4197, p90: 4493, p95: 4647 },
+  },
+  calibrated: {
+    400:   { mean: 304.9, std: 143, p10: 134, p25: 196, p50: 290, p75: 390, p90: 497, p95: 577 },
+    1000:  { mean: 654.7, std: 211, p10: 397, p25: 495, p50: 638, p75: 788, p90: 936, p95: 1031 },
+    1200:  { mean: 770.4, std: 232, p10: 483, p25: 606, p50: 760, p75: 909, p90: 1082, p95: 1178 },
+    10000: { mean: 5869.3, std: 626, p10: 5076, p25: 5432, p50: 5851, p75: 6299, p90: 6698, p95: 6932 },
+  },
+};
+
 function buildBoxDist() {
   const poolProbs = { g1: 0.0005, g2: 0.0824, g3: 0.0800, base: 0.8371 };
   const spDist = { 0: 0 };
-  const addSp = (pPool, pairs) => {
-    for (const [c, p] of pairs) spDist[c] = (spDist[c] || 0) + pPool * p;
-  };
+  const addSp = (pPool, pairs) => { for (const [c, p] of pairs) spDist[c] = (spDist[c] || 0) + pPool * p; };
   addSp(poolProbs.g1, [[1200,0.1],[1000,0.2],[800,0.3],[600,0.4]]);
   addSp(poolProbs.g2, [[500,0.02],[400,0.08],[300,0.10],[200,0.20],[0,0.60]]);
   addSp(poolProbs.g3, [[200,1/18],[100,2/18],[0,15/18]]);
-
-  const comb = (n, k) => {
-    let r = 1;
-    for (let i = 1; i <= k; i++) r = r * (n - k + i) / i;
-    return r;
-  };
+  const comb = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; };
   const merged = new Map();
   const pushBox = (J, n50, n0, p) => {
-    const key = `${J}_${n50}_${n0}`;
-    merged.set(key, { J, n50, n0, p: (merged.get(key)?.p || 0) + p });
+    const k = `${J}_${n50}_${n0}`;
+    merged.set(k, { J, n50, n0, p: (merged.get(k)?.p || 0) + p });
   };
-  for (let n50 = 0; n50 <= 7; n50++) {
-    const pb = comb(7, n50) * Math.pow(P50, n50) * Math.pow(1 - P50, 7 - n50);
-    pushBox(0, n50, 10 - n50, poolProbs.base * pb);
-  }
-  for (const [jStr, pj] of Object.entries(spDist)) {
-    const J = Number(jStr), hj = J > 0 ? 1 : 0;
-    for (let n50 = 0; n50 <= 6; n50++) {
-      const pb = comb(6, n50) * Math.pow(P50, n50) * Math.pow(1 - P50, 6 - n50);
-      pushBox(J, n50, 10 - hj - n50, pj * pb);
-    }
+  for (let n50 = 0; n50 <= 7; n50++) pushBox(0, n50, 10 - n50, poolProbs.base * comb(7, n50) * Math.pow(P50, n50) * Math.pow(1 - P50, 7 - n50));
+  for (const [js, pj] of Object.entries(spDist)) {
+    const J = Number(js), hj = J > 0 ? 1 : 0;
+    for (let n50 = 0; n50 <= 6; n50++) pushBox(J, n50, 10 - hj - n50, pj * comb(6, n50) * Math.pow(P50, n50) * Math.pow(1 - P50, 6 - n50));
   }
   return Array.from(merged.values()).filter(x => x.p > 0);
 }
-
 const BOX_DIST = buildBoxDist();
 
-function solveInnerDP(J, n50, n0, lam, alpha) {
+// R1b 全币权重衰减内层 DP
+function solveInnerAllCoin(J, n50, n0, lam, alphaAll) {
   const hj = J > 0 ? 1 : 0;
-  const dp = new Map();
-  const act = new Map();
+  const dp = new Map(), act = new Map();
   const key = (j, a, z) => (j << 8) | (a << 4) | z;
-
   for (let k = 10; k >= 0; k--) {
     const rem = 10 - k;
     for (let j = 0; j <= Math.min(hj, rem); j++) {
       for (let a = 0; a <= Math.min(n50, rem - j); a++) {
         const z = rem - j - a;
         if (z > n0) continue;
-        const idx = key(j, a, z);
-        if (k === 10) {
-          dp.set(idx, [0, 0, 0]);
-          act.set(idx, "END");
-          continue;
-        }
-        const cn = DRAW_COSTS[k];
-        const tw = alpha * j + a + z;
+        const id = key(j, a, z);
+        if (k === 10) { dp.set(id, [0, 0, 0]); act.set(id, "END"); continue; }
+        const cn = DRAW_COSTS[k], tw = alphaAll * (j + a) + z;
         let eu = -lam * cn, er = 0, ec = cn;
-        if (j > 0) {
-          const pj = (alpha * j) / tw;
-          const [un, rn, cn2] = dp.get(key(0, a, z));
-          eu += pj * (J + un); er += pj * (J + rn); ec += pj * cn2;
-        }
-        if (a > 0) {
-          const pa = a / tw;
-          const [un, rn, cn2] = dp.get(key(j, a - 1, z));
-          eu += pa * (50 + un); er += pa * (50 + rn); ec += pa * cn2;
-        }
-        if (z > 0) {
-          const pz = z / tw;
-          const [un, rn, cn2] = dp.get(key(j, a, z - 1));
-          eu += pz * un; er += pz * rn; ec += pz * cn2;
-        }
-        if (k >= 3 && eu <= 0) {
-          dp.set(idx, [0, 0, 0]);
-          act.set(idx, "STOP");
-        } else {
-          dp.set(idx, [eu, er, ec]);
-          act.set(idx, "DRAW");
-        }
+        if (j > 0) { const p = alphaAll * j / tw; const [u,r,c] = dp.get(key(0,a,z)); eu += p*(J+u); er += p*(J+r); ec += p*c; }
+        if (a > 0) { const p = alphaAll * a / tw; const [u,r,c] = dp.get(key(j,a-1,z)); eu += p*(50+u); er += p*(50+r); ec += p*c; }
+        if (z > 0) { const p = z / tw; const [u,r,c] = dp.get(key(j,a,z-1)); eu += p*u; er += p*r; ec += p*c; }
+        if (k >= 3 && eu <= 0) { dp.set(id, [0, 0, 0]); act.set(id, "STOP"); }
+        else { dp.set(id, [eu, er, ec]); act.set(id, "DRAW"); }
       }
     }
   }
-  return { root: dp.get(key(hj, n50, n0)), dp, act, key };
+  const r0 = dp.get(key(hj, n50, n0));
+  // R1b 换新盒付 1 筹
+  return { root: [r0[0] - lam * 1.0, r0[1], r0[2] + 1.0], dp, act, key };
 }
 
 function solveLinear5(A, b) {
-  // 高斯消元解 5x5
   const M = A.map((r, i) => [...r, b[i]]);
   for (let i = 0; i < 5; i++) {
     let piv = i;
@@ -465,24 +406,20 @@ function solveLinear5(A, b) {
   return M.map(r => r[5]);
 }
 
-function solveMDP(alpha) {
+function solveMDP(alphaAll) {
   const evalG = (lam) => {
-    const inner = BOX_DIST.map(bx => ({ ...bx, res: solveInnerDP(bx.J, bx.n50, bx.n0, lam, alpha) }));
+    const inner = BOX_DIST.map(bx => ({ ...bx, res: solveInnerAllCoin(bx.J, bx.n50, bx.n0, lam, alphaAll) }));
     let V = [0, 0, 0, 0, 0], g = 0;
-    for (let it = 0; it < 30; it++) {
+    for (let it = 0; it < 35; it++) {
       const ths = REF_COSTS.map((c, m) => -lam * c + V[Math.min(m + 1, 4)]);
       const A = Array.from({ length: 5 }, () => Array(5).fill(0));
       const b = Array(5).fill(0);
       for (let m = 0; m < 5; m++) {
         let pOp = 0, evOp = 0;
-        for (const itm of inner) {
-          if (itm.res.root[0] > ths[m]) { pOp += itm.p; evOp += itm.p * itm.res.root[0]; }
-        }
+        for (const itm of inner) if (itm.res.root[0] > ths[m]) { pOp += itm.p; evOp += itm.p * itm.res.root[0]; }
         const pRef = 1 - pOp;
-        A[m][0] = 1;
-        if (m > 0) A[m][m] += 1;
-        const nm = Math.min(m + 1, 4);
-        if (nm > 0) A[m][nm] -= pRef;
+        A[m][0] = 1; if (m > 0) A[m][m] += 1;
+        const nm = Math.min(m + 1, 4); if (nm > 0) A[m][nm] -= pRef;
         b[m] = evOp - pRef * lam * REF_COSTS[m];
       }
       const sol = solveLinear5(A, b);
@@ -490,28 +427,16 @@ function solveMDP(alpha) {
       if (Math.abs(sol[0] - g) < 1e-10) { V = Vn; g = sol[0]; break; }
       V = Vn; g = sol[0];
     }
-    const ths = REF_COSTS.map((c, m) => -lam * c + V[Math.min(m + 1, 4)]);
-    return { g, V, ths };
+    return { g, V, ths: REF_COSTS.map((c, m) => -lam * c + V[Math.min(m + 1, 4)]) };
   };
-
   let lo = 0, hi = 10;
-  for (let i = 0; i < 45; i++) {
-    const mid = 0.5 * (lo + hi);
-    if (evalG(mid).g > 0) lo = mid; else hi = mid;
-  }
+  for (let i = 0; i < 45; i++) { const mid = 0.5 * (lo + hi); if (evalG(mid).g > 0) lo = mid; else hi = mid; }
   const lam = 0.5 * (lo + hi);
   const { V, ths } = evalG(lam);
   return { lam, V, ths };
 }
 
-const SOLVER_CACHE = {
-  "1.0": solveMDP(1.0),
-  "0.05": solveMDP(0.05),
-};
-
-// ============================================================
-// 2. UI 交互状态与计算逻辑
-// ============================================================
+const SOLVER_CACHE = { "1": solveMDP(1.0), "0.3": solveMDP(0.30), "0.05": solveMDP(0.05) };
 const STATE = { alpha: 1.0, m: 0, J: 0, n50: 0, k: 0, jrem: 1 };
 
 function switchTab(id, btn) {
@@ -520,7 +445,6 @@ function switchTab(id, btn) {
   document.getElementById(id).classList.add("active");
   btn.classList.add("active");
 }
-
 function setParam(key, val, btn) {
   STATE[key] = val;
   btn.parentElement.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("active"));
@@ -530,217 +454,159 @@ function setParam(key, val, btn) {
 
 function updateLiveVerdict() {
   const { alpha, m, J, n50, k, jrem } = STATE;
-  const alphaKey = alpha < 0.5 ? "0.05" : "1.0";
-  const model = SOLVER_CACHE[alphaKey];
+  const aKey = alpha >= 0.8 ? "1" : (alpha >= 0.15 ? "0.3" : "0.05");
+  const model = SOLVER_CACHE[aKey];
   document.getElementById("solver-lam-badge").textContent = `λ* = ${model.lam.toFixed(3)} 币/筹`;
   document.getElementById("stat-lam").textContent = `${model.lam.toFixed(3)} 币/筹`;
-
-  const jremWrap = document.getElementById("grp-jrem-wrap");
-  jremWrap.style.display = (k > 0 && J > 0) ? "block" : "none";
+  document.getElementById("grp-jrem-wrap").style.display = (k > 0 && J > 0) ? "block" : "none";
 
   const box = document.getElementById("verdict-box");
-  const tag = document.getElementById("verdict-tag");
-  const main = document.getElementById("verdict-main");
-  const sub = document.getElementById("verdict-sub");
-  const explain = document.getElementById("explain-box");
+  const tag = document.getElementById("verdict-tag"), main = document.getElementById("verdict-main");
+  const sub = document.getElementById("verdict-sub"), explain = document.getElementById("explain-box");
   box.className = "verdict-box";
 
   const hj = J > 0 ? 1 : 0;
-  const effJrem = (k > 0 && J > 0) ? jrem : hj;
-  const rem = 10 - k;
-  const effN50 = Math.min(n50, rem - effJrem);
-  const effN0 = Math.max(0, rem - effJrem - effN50);
-
-  // 求解该状态下的精确期望
-  const fullBoxN50 = Math.min(n50, 10 - hj);
-  const fullBoxN0 = 10 - hj - fullBoxN50;
-  const dpObj = solveInnerDP(J, fullBoxN50, fullBoxN0, model.lam, alpha);
-
   if (k === 0) {
-    const [u, er, ec] = dpObj.root;
-    const th = model.ths[m];
-    const diff = u - th;
+    const fn50 = Math.min(n50, 10 - hj);
+    const [u, er, ec] = solveInnerAllCoin(J, fn50, 10 - hj - fn50, model.lam, alpha).root;
+    const th = model.ths[m], diff = u - th;
     document.getElementById("stat-er").textContent = `${er.toFixed(1)} 藏珍币`;
     document.getElementById("stat-ec").textContent = `${ec.toFixed(1)} 玉筹`;
     document.getElementById("stat-u").textContent = `${diff >= 0 ? "+" : ""}${diff.toFixed(2)} 币`;
-
     if (u > th) {
       tag.textContent = "OPEN THE BOX · 建议开盒";
       main.textContent = "✅ 立刻开盒！";
-      if (J === 0 && n50 === 1 && m >= 2) {
-        sub.textContent = `刷费已达 ${REF_COSTS[m]} 筹，借此 50 币盒抽 3 抽（12筹）洗掉高刷费并重置为 1 筹！`;
-        explain.innerHTML = `<b>原理（刷费阶梯重置套利）：</b>连刷至 ${REF_COSTS[m]} 筹时状态势能已降至 ${model.V[m].toFixed(2)} 币。开此盒虽小，但能用 12 筹刮取期望 15 币并把刷新费重置回 1 筹，比继续硬刷净赚 <b>+${diff.toFixed(2)} 币</b>。`;
-      } else {
-        sub.textContent = J >= 200 ? `含 ${J} 币大奖：开抽后一路追到出货（且满3抽）立刻停手！` : "中等收益盒：固定抽满 3 抽（12玉筹）即止损换盒！";
-        explain.innerHTML = `<b>最优预期：</b>若开此盒，在最优内层停时下平均花费 <b>${ec.toFixed(1)} 筹</b> 拿 <b>${er.toFixed(1)} 币</b>，净超刷新门槛 <b>+${diff.toFixed(2)} 币</b>。`;
-      }
+      sub.textContent = J >= 200 ? `含 ${J} 币大奖：追到出货（且满 3 抽）立刻停手！` : `借本盒抽 3 抽（12筹）+ 1筹重置刷费回 1！`;
+      explain.innerHTML = `在 <b>R1b（弃盒付1筹重置）</b> 与 <b>α_all=${alpha}</b> 下，开此盒净胜继续刷 <b>+${diff.toFixed(2)} 币</b>。`;
     } else {
       box.classList.add("refresh");
       tag.textContent = "SKIP & REFRESH · 建议跳过";
       main.textContent = `🔄 继续刷新（耗 ${REF_COSTS[m]} 筹）`;
-      sub.textContent = m <= 1 ? "当前刷费低，不要浪费 12 筹开低收益盒，继续刷找 ≥100 币好盒！" : "当前是 0 币废盒，花 5 筹也比 12 筹抽空气划算！";
-      explain.innerHTML = `<b>为什么不硬开？</b>一旦下手最低沉没 12 玉筹。当前盒内价值太低，开盒比付费刷新还亏 <b>${Math.abs(diff).toFixed(2)} 币</b>。`;
+      sub.textContent = `当前刷费下本盒不划算，跳过找更高币盒！`;
+      explain.innerHTML = `计入换新盒 1 筹及沉底权重后，开盒比付费刷新亏 <b>${Math.abs(diff).toFixed(2)} 币</b>。`;
     }
   } else {
-    // 已在盒内：查询精确状态 (effJrem, effN50, effN0)
-    // 注意为对齐 k，需要从当前剩余构造子状态，直接独立求解当前剩余 k..10
-    const curStateVal = (() => {
-      const idx = dpObj.key(effJrem, effN50, effN0);
-      if (dpObj.dp.has(idx)) {
-        return { act: dpObj.act.get(idx), vals: dpObj.dp.get(idx) };
-      }
-      // 若用户输入的剩余50币组合不在初始构型中，临时用通用剩余状态算
-      const tmp = solveInnerDP(effJrem ? J : 0, effN50, effN0 + k, model.lam, alpha);
-      // 实际上直接以当前剩余做局部DP
-      return null;
-    })();
-
-    // 直接用精确局部剩余 DP 算当前剩余局面（最精准，不受初始 n50 限制）
-    const dpLocal = new Map();
-    const actLocal = new Map();
-    const lkey = (j, a, z) => (j << 8) | (a << 4) | z;
+    const effJrem = J > 0 ? jrem : 0, rem = 10 - k;
+    const effN50 = Math.min(n50, rem - effJrem), effN0 = Math.max(0, rem - effJrem - effN50);
+    const dpL = new Map(), actL = new Map();
+    const lk = (j, a, z) => (j << 8) | (a << 4) | z;
     for (let kk = 10; kk >= k; kk--) {
-      const rrem = 10 - kk;
-      for (let j = 0; j <= Math.min(effJrem, rrem); j++) {
-        for (let a = 0; a <= Math.min(effN50, rrem - j); a++) {
-          const z = rrem - j - a;
-          if (z > effN0) continue;
-          const id = lkey(j, a, z);
-          if (kk === 10) { dpLocal.set(id, [0,0,0]); actLocal.set(id, "END"); continue; }
-          const cn = DRAW_COSTS[kk], tw = alpha * j + a + z;
+      const rr = 10 - kk;
+      for (let j = 0; j <= Math.min(effJrem, rr); j++) {
+        for (let a = 0; a <= Math.min(effN50, rr - j); a++) {
+          const z = rr - j - a; if (z > effN0) continue;
+          const id = lk(j, a, z);
+          if (kk === 10) { dpL.set(id, [0,0,0]); actL.set(id, "END"); continue; }
+          const cn = DRAW_COSTS[kk], tw = alpha * (j + a) + z;
           let eu = -model.lam * cn, er = 0, ec = cn;
-          if (j > 0) { const p = alpha*j/tw; const [u,r,c] = dpLocal.get(lkey(0,a,z)); eu += p*(J+u); er += p*(J+r); ec += p*c; }
-          if (a > 0) { const p = a/tw; const [u,r,c] = dpLocal.get(lkey(j,a-1,z)); eu += p*(50+u); er += p*(50+r); ec += p*c; }
-          if (z > 0) { const p = z/tw; const [u,r,c] = dpLocal.get(lkey(j,a,z-1)); eu += p*u; er += p*r; ec += p*c; }
-          if (kk >= 3 && eu <= 0) { dpLocal.set(id, [0,0,0]); actLocal.set(id, "STOP"); }
-          else { dpLocal.set(id, [eu, er, ec]); actLocal.set(id, "DRAW"); }
+          if (j > 0) { const p = alpha*j/tw; const [u,r,c] = dpL.get(lk(0,a,z)); eu += p*(J+u); er += p*(J+r); ec += p*c; }
+          if (a > 0) { const p = alpha*a/tw; const [u,r,c] = dpL.get(lk(j,a-1,z)); eu += p*(50+u); er += p*(50+r); ec += p*c; }
+          if (z > 0) { const p = z/tw; const [u,r,c] = dpL.get(lk(j,a,z-1)); eu += p*u; er += p*r; ec += p*c; }
+          if (kk >= 3 && eu <= 0) { dpL.set(id, [0,0,0]); actL.set(id, "STOP"); }
+          else { dpL.set(id, [eu, er, ec]); actL.set(id, "DRAW"); }
         }
       }
     }
-    const [eu, er, ec] = dpLocal.get(lkey(effJrem, effN50, effN0));
-    const act = actLocal.get(lkey(effJrem, effN50, effN0));
+    const [eu, er, ec] = dpL.get(lk(effJrem, effN50, effN0));
+    const act = actL.get(lk(effJrem, effN50, effN0));
     document.getElementById("stat-er").textContent = `${er.toFixed(1)} 藏珍币`;
     document.getElementById("stat-ec").textContent = `${ec.toFixed(1)} 玉筹`;
     document.getElementById("stat-u").textContent = `${eu >= 0 ? "+" : ""}${eu.toFixed(2)} 币`;
-
     if (act === "DRAW") {
       box.classList.add("chase");
       tag.textContent = "KEEP DRAWING · 坚决追击";
       main.textContent = `🔥 继续抽第 ${k + 1} 抽！`;
-      sub.textContent = `当前剩 ${rem} 格，下一抽耗 ${DRAW_COSTS[k]} 筹；追到出货立即停手！`;
-      explain.innerHTML = `<b>二元追停定理生效：</b>第 5~8 抽等效成本恒定在 60 筹且越往后期望越低。此时继续抽预期还能再拿 <b>${er.toFixed(1)} 币</b>、消耗 <b>${ec.toFixed(1)} 筹</b>，净优势 <b>+${eu.toFixed(2)} 币</b>，千万别半途放弃！`;
+      sub.textContent = `下抽耗 ${DRAW_COSTS[k]} 筹；哪怕全币沉底，≥200 币大奖依然追到出！`;
+      explain.innerHTML = `60-60-60-60 平台生效：继续追预期再拿 <b>${er.toFixed(1)} 币</b>、再花 <b>${ec.toFixed(1)} 筹</b>，净优势 <b>+${eu.toFixed(2)} 币</b>。`;
     } else {
       box.classList.add("stop");
       tag.textContent = "ABANDON BOX · 立即止损";
-      main.textContent = "🛑 立刻放弃此盒，刷新换新！";
-      sub.textContent = "已满足至少 3 抽条件，剩余格子期望已低于开新盒基准！";
-      explain.innerHTML = `<b>为什么现在跑？</b>下一抽就要花费 <b>${DRAW_COSTS[k]} 玉筹</b>，而留在盒内的残余价值不敌另起一盒（基准 ${model.lam.toFixed(2)} 币/筹）。${alpha < 0.1 && J === 200 ? "<br>⚠️ <b>触发黑盒相变：</b>极端沉底 (α=0.05) 下，200 币大奖前 3 抽未出应果断弃盒！" : ""}`;
+      main.textContent = "🛑 立刻放弃，花 1 筹刷新！";
+      sub.textContent = "已满足 3 抽条件，留盒收益低于另开新盒基准。";
+      explain.innerHTML = `剩余期望不敌当前档位稳态基准 <b>${model.lam.toFixed(3)} 币/筹</b>，果断止损重置阶梯。`;
     }
   }
 }
 
-// ============================================================
-// 3. Tab 2: 仓库存货换玉筹与保底计算
-// ============================================================
 const INV_ITEMS = [
-  { name: "功勋", unit: 100, yc: 2, cap: 200, note: "极易溢出 · 强烈推荐" },
-  { name: "校尉将印", unit: 5, yc: 5, cap: 100, note: "1:1 换筹且盒内可回血" },
-  { name: "地主豆", unit: 200, yc: 1, cap: 500, note: "极易溢出 · 强烈推荐" },
-  { name: "夺宝重置券", unit: 10, yc: 5, cap: 200, note: "高上限 1000 筹" },
-  { name: "灵气", unit: 10, yc: 5, cap: 100, note: "次优先" },
-  { name: "灵宝", unit: 10, yc: 4, cap: 100, note: "次优先" },
-  { name: "朱砂", unit: 100, yc: 10, cap: 100, note: "高上限 1000 筹" },
-  { name: "圣魂玄晶", unit: 1, yc: 30, cap: 10, note: "稀缺资源 · 酌情" },
-  { name: "夺宝碎片", unit: 1, yc: 2, cap: 100, note: "酌情" },
-  { name: "动态碎片", unit: 1, yc: 2, cap: 100, note: "酌情" },
+  { name: "功勋", unit: 100, yc: 2, cap: 200, note: "推荐（易溢出）", safe: true },
+  { name: "校尉将印", unit: 5, yc: 5, cap: 100, note: "推荐（1:1可回血）", safe: true },
+  { name: "地主豆", unit: 200, yc: 1, cap: 500, note: "推荐（易溢出）", safe: true },
+  { name: "朱砂", unit: 100, yc: 10, cap: 100, note: "按溢出酌情换", safe: false },
+  { name: "灵宝", unit: 10, yc: 4, cap: 100, note: "按溢出酌情换", safe: false },
+  { name: "夺宝碎片", unit: 1, yc: 2, cap: 100, note: "酌情", safe: false },
+  { name: "动态碎片", unit: 1, yc: 2, cap: 100, note: "酌情", safe: false },
+  { name: "圣魂玄晶", unit: 1, yc: 30, cap: 10, note: "稀缺 · 慎换", warn: true },
+  { name: "灵气", unit: 10, yc: 5, cap: 100, note: "⚠️ 不可再生 · 慎换", warn: true },
+  { name: "夺宝重置券", unit: 10, yc: 5, cap: 200, note: "⚠️ 难攒 · 慎换", warn: true },
 ];
 
 function initInvTable() {
-  const tb = document.getElementById("inv-tbody");
-  tb.innerHTML = INV_ITEMS.map((it, idx) => `
+  document.getElementById("inv-tbody").innerHTML = INV_ITEMS.map((it, idx) => `
     <tr>
-      <td><b>${it.name}</b><br><span style="font-size:11px;color:#64748b">${it.note}</span></td>
-      <td>${it.unit} → ${it.yc}筹<br><span style="font-size:11px;color:#64748b">上限${it.cap * it.yc}筹</span></td>
+      <td><b>${it.name}</b><br><span class="${it.warn ? 'warn-tag' : ''}" style="${it.warn ? '' : 'font-size:11px;color:#64748b'}">${it.note}</span></td>
+      <td>${it.unit}→${it.yc}筹<br><span style="font-size:11px;color:#64748b">限${it.cap * it.yc}</span></td>
       <td><input id="inv-${idx}" class="inv-input" type="number" min="0" value="0" oninput="recalcBudget()" /></td>
-      <td id="inv-yc-${idx}" style="font-weight:700;color:#fcd34d;">0</td>
-    </tr>
-  `).join("");
+      <td id="inv-yc-${idx}" class="num" style="font-weight:700;color:#fcd34d;">0</td>
+    </tr>`).join("");
 }
-
-function fillMaxPreset() {
-  INV_ITEMS.forEach((it, idx) => { document.getElementById(`inv-${idx}`).value = it.unit * it.cap; });
+function fillOverflowPreset() {
+  INV_ITEMS.forEach((it, idx) => { document.getElementById(`inv-${idx}`).value = it.safe ? it.unit * it.cap : 0; });
   recalcBudget();
 }
-
 function setTarget(val, btn) {
   btn.parentElement.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   document.getElementById("custom-target").value = val;
   recalcBudget();
 }
-
 function normCDF(x) {
-  const t = 1 / (1 + 0.2316419 * Math.abs(x));
-  const d = 0.3989423 * Math.exp(-x * x / 2);
+  const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2);
   const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
   return x > 0 ? 1 - p : p;
 }
-
+function renderPct(elId, obj) {
+  const pairs = [["P10 欧皇", obj.p10], ["P25 偏欧", obj.p25], ["P50 中位", obj.p50], ["P75 偏非", obj.p75], ["P90 非酋", obj.p90], ["P95 极限", obj.p95]];
+  document.getElementById(elId).innerHTML = pairs.map(([k, v]) => `<div class="pct-cell"><div class="pk">${k}</div><div class="pv">${Math.round(v)}</div></div>`).join("");
+}
+function getDistForTarget(kind, t) {
+  if (EXACT_DIST[kind][t]) return EXACT_DIST[kind][t];
+  const lam = kind === "uniform" ? 2.5794 : 1.7221;
+  const mean = t / lam + (kind === "uniform" ? 35 : 74);
+  const std = Math.sqrt(t / 1000) * (kind === "uniform" ? 136 : 211);
+  return {
+    mean, std,
+    p10: Math.max(15, mean - 1.2816 * std), p25: Math.max(15, mean - 0.6745 * std),
+    p50: mean, p75: mean + 0.6745 * std, p90: mean + 1.2816 * std, p95: mean + 1.6449 * std
+  };
+}
 function recalcBudget() {
   let sumYc = Number(document.getElementById("extra-yc").value || 0);
   INV_ITEMS.forEach((it, idx) => {
     const qty = Math.max(0, Number(document.getElementById(`inv-${idx}`).value || 0));
-    const times = Math.min(it.cap, Math.floor(qty / it.unit));
-    const yc = times * it.yc;
+    const yc = Math.min(it.cap, Math.floor(qty / it.unit)) * it.yc;
     document.getElementById(`inv-yc-${idx}`).textContent = yc;
     sumYc += yc;
   });
-
-  const target = Math.max(50, Number(document.getElementById("custom-target").value || 1000));
-  const recycle = document.getElementById("chk-recycle").checked;
-  const effLam = recycle ? 2.8205 : 2.7008;
-  // 锚定蒙特卡洛精确方差缩放规律（含首盒启动修正）
-  const meanCost = target / effLam + 34.0;
-  const stdCost = Math.sqrt(target / 1000) * 129.5 * (recycle ? 0.96 : 1.0);
-  const p90 = meanCost + 1.2816 * stdCost;
-  const prob = Math.min(99.9, Math.max(0.1, normCDF((sumYc - meanCost) / stdCost) * 100));
-  const s0Mean = target / 0.3812;
-  const savedYc = Math.max(0, s0Mean - meanCost);
-
+  const t = Math.max(50, Number(document.getElementById("custom-target").value || 1000));
+  const du = getDistForTarget("uniform", t), dc = getDistForTarget("calibrated", t);
+  const pu = Math.min(99.9, Math.max(0.1, normCDF((sumYc - du.mean) / du.std) * 100));
+  const pc = Math.min(99.9, Math.max(0.1, normCDF((sumYc - dc.mean) / dc.std) * 100));
   document.getElementById("bud-total-yc").textContent = `${sumYc.toLocaleString()} 筹`;
-  document.getElementById("bud-prob").textContent = `${prob.toFixed(1)}%`;
-  document.getElementById("bud-need").textContent = `${Math.round(meanCost)} / ${Math.round(p90)} 筹`;
-  document.getElementById("bud-save").textContent = `${Math.round(savedYc).toLocaleString()} 筹`;
-  document.getElementById("bud-bar").style.width = `${prob}%`;
-
-  const adv = document.getElementById("bud-advice");
-  if (prob >= 90) adv.innerHTML = `✅ <b>非常稳妥！</b> 你的玉筹充足，用最简三行法则有 <b>${prob.toFixed(1)}%</b> 把握拿下 ${target} 藏珍币，无需用元宝买筹！`;
-  else if (prob >= 50) adv.innerHTML = `⚡ <b>过半把握（${prob.toFixed(1)}%）。</b> 建议优先补齐溢出功勋/将印/地主豆/重置券，若仍缺口较大不建议用 200 元宝硬补（ROI仅30%）。`;
-  else adv.innerHTML = `⚠️ <b>当前玉筹较少（把握 ${prob.toFixed(1)}%）。</b> 建议改为<b>每日免费首刷白嫖法</b>（仅开单格≥200币盒，效率高达 8.16 币/筹），稳拿 400 币龙珠或小额消耗品！`;
+  document.getElementById("bud-probs").textContent = `${pu.toFixed(0)}% / ${pc.toFixed(0)}%`;
+  renderPct("pct-uniform", du);
+  renderPct("pct-cal", dc);
+  document.getElementById("bud-advice").innerHTML = `以 <b>${t.toLocaleString()} 藏珍币</b>为例：哪怕按<b>实盘沉底</b>，中位数需要 <b>${Math.round(dc.p50)} 筹</b>，但欧皇 P10 仅 <b>${Math.round(dc.p10)} 筹</b>、偏非 P90 需 <b>${Math.round(dc.p90)} 筹</b>。<b>切勿只盯着平均值规划预算，按 P90 留足安全垫最稳！</b>`;
 }
-
-// ============================================================
-// 4. Tab 3: D_k 60-60-60-60 平台条形图
-// ============================================================
 function initDkBars() {
-  const D = [20,36,48,56,60,60,60,60,40,20];
-  const E = [46.0,48.9,50.5,50.9,50.0,48.0,45.0,40.0,30.0,20.0];
+  const D = [20,36,48,56,60,60,60,60,40,20], E = [46.0,48.9,50.5,50.9,50.0,48.0,45.0,40.0,30.0,20.0];
   document.getElementById("dk-bars").innerHTML = D.map((d, i) => {
-    const plat = (i >= 4 && i <= 7);
-    return `<div class="bar-row">
-      <div class="bar-label">第${i+1}抽</div>
-      <div class="bar-track">
-        <div class="bar-val" style="width:${d/65*100}%;background:${plat ? "#f59e0b" : "#3b82f6"};"></div>
-      </div>
-      <div style="width:155px;font-size:12px;color:${plat ? "#fcd34d" : "#cbd5e1"}">D=${d} | 追到底 E=${E[i].toFixed(1)}</div>
-    </div>`;
+    const plat = i >= 4 && i <= 7;
+    return `<div class="bar-row"><div class="bar-label">第${i+1}抽</div><div class="bar-track"><div class="bar-val" style="width:${d/65*100}%;background:${plat?'#f59e0b':'#3b82f6'};"></div></div><div style="width:155px;font-size:12px;color:${plat?'#fcd34d':'#cbd5e1'}">D=${d} | 追到底 E=${E[i].toFixed(1)}</div></div>`;
   }).join("");
 }
 
-initInvTable();
-initDkBars();
-updateLiveVerdict();
-recalcBudget();
+initInvTable(); initDkBars(); updateLiveVerdict(); recalcBudget();
 </script>
 </body>
 </html>

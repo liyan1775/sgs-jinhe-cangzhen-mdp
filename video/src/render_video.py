@@ -122,8 +122,13 @@ def render_preview(browser_path: str, tl: dict, tl_text: str):
             end_shot = sc["start"] + 0.90 * (sc["end"] - sc["start"])
             samples.append((f"{i+1:02d}_{sc['id']}_end5.png", end_shot))
         elif sc["id"] == "S1_HOOK":
+            samples.append((f"{i+1:02d}_{sc['id']}_p1.png", sc["start"] + 0.30 * (sc["end"] - sc["start"])))
             p2 = sc["start"] + 0.78 * (sc["end"] - sc["start"])
             samples.append((f"{i+1:02d}_{sc['id']}_myth.png", p2))
+        elif sc["id"] == "S5_VERIFY_ROI":
+            samples.append((f"{i+1:02d}_{sc['id']}_p1.png", sc["start"] + 0.24 * (sc["end"] - sc["start"])))
+            samples.append((f"{i+1:02d}_{sc['id']}_p2.png", sc["start"] + 0.64 * (sc["end"] - sc["start"])))
+            samples.append((f"{i+1:02d}_{sc['id']}_p3.png", sc["start"] + 0.90 * (sc["end"] - sc["start"])))
 
     with tempfile.TemporaryDirectory(dir=BUILD, prefix="prev-") as tmp:
         env = {**os.environ, "TEMP": tmp, "TMP": tmp, "TMPDIR": tmp}

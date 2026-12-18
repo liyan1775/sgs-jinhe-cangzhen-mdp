@@ -64,8 +64,8 @@ def mix():
         else:
             add_sfx(sc["start"], 0.35, 140.0, "whoosh", 0.055)
 
-    # 在关键数学揭示句加清脆高亮音（对应42句版关键句ID）
-    key_line_ids = {2, 6, 8, 14, 17, 19, 23, 27, 32, 34, 36, 38, 42}
+    # 在关键数学揭示句加清脆高亮音（对应v1.1 40句版关键句ID）
+    key_line_ids = {2, 6, 9, 14, 17, 19, 23, 26, 29, 31, 33, 36, 40}
     for ln in tl["lines"]:
         if ln["id"] in key_line_ids:
             add_sfx(ln["start"], 0.22, 1046.5, "ping", 0.032)
