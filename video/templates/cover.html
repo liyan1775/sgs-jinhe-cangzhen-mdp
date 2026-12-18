@@ -3,165 +3,262 @@
 <head>
 <meta charset="UTF-8" />
 <style>
+  :root {
+    --ink0: #06070B; --ink1: #0B0E16; --ink2: #141A28;
+    --paper: #F2EAD8; --paper2: #A79F8E; --paper3: #5E5A52;
+    --gold: #E9C46A; --gold-hi: #FFE6A3; --gold-lo: #8A6A2F;
+    --jade: #3FBF9B; --jade-hi: #9BE7CF;
+    --blue: #58C4DD; --cinnabar: #C8372D; --lacquer: #6E1414;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     width: 1920px; height: 1080px; overflow: hidden;
-    background: radial-gradient(circle at 72% 46%, #1e293b 0%, #090e1a 60%, #04070f 100%);
-    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
-    color: #f8fafc; position: relative;
+    background: radial-gradient(ellipse 72% 65% at 72% 38%, #1C1A22 0%, var(--ink1) 56%, var(--ink0) 100%);
+    font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    color: var(--paper); position: relative;
   }
-  .grid-bg {
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(56,189,248,0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(56,189,248,0.06) 1px, transparent 1px);
-    background-size: 64px 64px;
+  /* 4层漆金夜墨背景：边缘回纹 + 暖金主光 + 左下蓝轮廓光 + 胶片微粒与暗角 */
+  .pattern-edge {
+    position: absolute; inset: 0; opacity: 0.05;
+    -webkit-mask-image: radial-gradient(transparent 38%, #000 95%);
+    mask-image: radial-gradient(transparent 38%, #000 95%);
   }
-  .glow-gold {
-    position: absolute; left: -120px; top: 80px; width: 900px; height: 900px;
-    background: radial-gradient(circle, rgba(245,158,11,0.20) 0%, transparent 65%);
+  .light-warm {
+    position: absolute; right: 20px; top: -120px; width: 1080px; height: 960px;
+    background: radial-gradient(circle, rgba(233,196,106,0.22) 0%, rgba(110,20,20,0.12) 40%, transparent 70%);
+    pointer-events: none;
   }
-  .glow-blue {
-    position: absolute; right: -80px; bottom: -100px; width: 950px; height: 950px;
-    background: radial-gradient(circle, rgba(56,189,248,0.18) 0%, transparent 65%);
+  .light-rim {
+    position: absolute; left: -120px; bottom: -140px; width: 880px; height: 780px;
+    background: radial-gradient(circle, rgba(88,196,221,0.15) 0%, transparent 65%);
+    pointer-events: none;
   }
-  .wrap {
-    position: relative; z-index: 2; width: 100%; height: 100%;
-    padding: 76px 86px; display: flex; justify-content: space-between; align-items: center;
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(transparent 55%, rgba(0,0,0,0.62) 100%);
   }
-  .left { width: 1010px; }
-  .pill-top {
-    display: inline-flex; align-items: center; gap: 14px;
-    padding: 12px 26px; border-radius: 999px;
-    background: rgba(16,185,129,0.18); border: 2px solid #10b981;
-    color: #6ee7b7; font-size: 32px; font-weight: 800; letter-spacing: 1px;
-    margin-bottom: 34px;
-  }
-  .compare-row {
-    display: flex; align-items: baseline; gap: 28px; margin-bottom: 18px;
-  }
-  .num-old {
-    font-size: 76px; font-weight: 900; color: #94a3b8;
-    text-decoration: line-through; text-decoration-thickness: 8px; text-decoration-color: #ef4444;
-  }
-  .arrow-big { font-size: 64px; color: #f59e0b; font-weight: 900; }
-  .num-new {
-    font-size: 98px; font-weight: 900; color: #34d399;
-    text-shadow: 0 6px 28px rgba(16,185,129,0.45);
-  }
-  .hero-save {
-    font-size: 146px; font-weight: 900; line-height: 1.02; margin: 10px 0 22px;
-    background: linear-gradient(180deg, #fef08a 0%, #f59e0b 65%, #d97706 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 10px 24px rgba(245,158,11,0.35));
-  }
-  .title-sub {
-    font-size: 66px; font-weight: 900; line-height: 1.24; color: #ffffff;
-    text-shadow: 0 4px 16px rgba(0,0,0,0.6);
-  }
-  .title-sub span { color: #38bdf8; }
-  .bottom-tags {
-    display: flex; gap: 18px; margin-top: 40px;
-  }
-  .b-tag {
-    padding: 12px 24px; border-radius: 12px; font-size: 30px; font-weight: 800;
-    background: rgba(30,41,59,0.92); border: 2px solid #475569; color: #e2e8f0;
-  }
-  .b-tag.hl { border-color: #f59e0b; color: #fde68a; background: rgba(245,158,11,0.16); }
 
-  .right {
-    width: 700px; background: rgba(15,23,42,0.92);
-    border: 3px solid rgba(245,158,11,0.55); border-radius: 28px;
-    padding: 36px; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+  /* 左侧55% 排印主视觉（避开底部12%遮罩） */
+  .left-zone {
+    position: absolute; left: 94px; top: 82px; width: 980px; bottom: 138px;
+    display: flex; flex-direction: column; justify-content: space-between; z-index: 10;
   }
-  .card-hd {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 24px; font-size: 30px; font-weight: 800; color: #fcd34d;
+  .top-row { display: flex; align-items: center; gap: 22px; }
+  .seal-winter {
+    width: 78px; height: 78px; border: 3.5px solid var(--cinnabar); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 30px; font-weight: 900; color: var(--cinnabar); line-height: 1.05;
+    text-align: center; filter: url(#rough-seal);
+    box-shadow: inset 0 0 12px rgba(200,55,45,0.28);
+    transform: rotate(-3deg);
   }
-  .box-grid {
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 28px;
+  .top-meta {
+    font-size: 34px; font-weight: 800; color: var(--paper); letter-spacing: 1px;
   }
-  .slot {
-    height: 92px; border-radius: 14px; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; font-weight: 900; font-size: 24px;
-    background: #1e293b; border: 2px solid #334155; color: #94a3b8;
+  .top-meta span { color: var(--jade-hi); }
+
+  .num-compare {
+    display: flex; align-items: baseline; gap: 26px; margin-top: 6px;
   }
-  .slot.gold {
-    background: linear-gradient(145deg, rgba(245,158,11,0.28), rgba(180,83,9,0.35));
-    border-color: #fbbf24; color: #fef08a; box-shadow: 0 0 20px rgba(245,158,11,0.35);
+  .num-old-wrap { position: relative; display: inline-block; }
+  .num-old {
+    font-family: "Bahnschrift", "Consolas", sans-serif;
+    font-size: 84px; font-weight: 700; color: var(--paper2); letter-spacing: -1px;
   }
-  .slot.coin50 {
-    background: rgba(16,185,129,0.18); border-color: #10b981; color: #6ee7b7;
+  .strike-svg {
+    position: absolute; left: -12px; top: 10px; width: calc(100% + 24px); height: 76px; overflow: visible;
   }
-  .plat-box {
-    background: #0b1120; border: 2px solid #334155; border-radius: 18px; padding: 22px;
+  .arrow-gold { font-size: 60px; color: var(--gold); font-weight: 900; }
+  .num-new {
+    font-family: "Bahnschrift", "Consolas", sans-serif;
+    font-size: 128px; font-weight: 700; color: var(--jade);
+    text-shadow: 0 0 34px rgba(63,191,155,0.45), 0 4px 0 #052e23;
+    letter-spacing: -2px;
   }
-  .plat-title { font-size: 26px; font-weight: 800; color: #38bdf8; margin-bottom: 14px; }
-  .bars { display: flex; align-items: flex-end; gap: 12px; height: 150px; padding-top: 10px; }
-  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
-  .bar-rect { width: 100%; border-radius: 8px 8px 0 0; background: #475569; }
-  .bar-rect.plat { background: linear-gradient(180deg, #fbbf24, #d97706); box-shadow: 0 0 18px rgba(245,158,11,0.5); }
-  .bar-num { font-size: 20px; font-weight: 900; margin-bottom: 6px; color: #cbd5e1; }
-  .bar-num.plat { color: #fde68a; font-size: 24px; }
+
+  .hero-wrap { position: relative; margin: -6px 0; }
+  .hero-save {
+    font-family: "Bahnschrift", "Noto Sans SC", sans-serif;
+    font-size: 214px; font-weight: 900; line-height: 0.96; letter-spacing: -4px;
+    background: linear-gradient(180deg, #FFE6A3 0%, #E9C46A 56%, #8A6A2F 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 28px rgba(233,196,106,0.38)) drop-shadow(0 8px 0 rgba(0,0,0,0.65));
+  }
+  .hero-beam {
+    position: absolute; left: 410px; top: -18px; width: 130px; height: 260px;
+    background: linear-gradient(90deg, transparent, rgba(255,230,163,0.32), transparent);
+    transform: rotate(-18deg); mix-blend-mode: screen; pointer-events: none;
+  }
+
+  .sub-title {
+    font-family: "Noto Serif SC", serif;
+    font-size: 68px; font-weight: 900; line-height: 1.15; color: var(--paper);
+    letter-spacing: 2px; text-shadow: 0 4px 18px rgba(0,0,0,0.75);
+  }
+  .sub-line2 {
+    margin-top: 12px; font-size: 40px; font-weight: 800; color: var(--paper2); letter-spacing: 1px;
+  }
+  .sub-line2 b { color: var(--gold-hi); }
+
+  /* 右侧45% CSS 3D 漆红锦盒 + 60-60-60-60 四道金色光柱 + 天花板金线（避开右下角 260x110 B站角标） */
+  .right-zone {
+    position: absolute; right: 76px; top: 80px; width: 760px; height: 830px;
+    perspective: 1400px; z-index: 8;
+  }
+  /* 盒盖立在后方 */
+  .box-lid {
+    position: absolute; left: 90px; top: 18px; width: 580px; height: 210px;
+    background: linear-gradient(155deg, #7f1d1d 0%, #450a0a 70%, #2a0606 100%);
+    border: 3px solid var(--gold); border-radius: 14px;
+    transform: rotateX(-16deg) rotateZ(-2deg);
+    box-shadow: inset 0 0 0 12px rgba(233,196,106,0.08), 0 30px 60px rgba(0,0,0,0.7);
+    display: flex; align-items: flex-start; justify-content: center; padding-top: 24px;
+  }
+  .box-lid-inner {
+    width: 90%; height: 64px; border-bottom: 1.5px solid rgba(233,196,106,0.45);
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Noto Serif SC", serif; font-size: 36px; font-weight: 900;
+    color: rgba(255,230,163,0.85); letter-spacing: 12px;
+  }
+
+  /* 天花板金线（对齐4根光柱顶部，位于盒盖题字下方留出清晰空隙） */
+  .ceiling-line {
+    position: absolute; left: 55px; right: 35px; top: 172px; height: 3px; z-index: 16;
+    background: linear-gradient(90deg, transparent, var(--gold-hi) 22%, var(--gold) 78%, transparent);
+    box-shadow: 0 0 22px rgba(255,230,163,0.85);
+  }
+  .ceiling-label {
+    position: absolute; right: 56px; top: 126px; z-index: 17;
+    font-family: "Cambria Math", "Times New Roman", serif; font-style: italic;
+    font-size: 36px; font-weight: 700; color: var(--gold-hi);
+    text-shadow: 0 0 16px rgba(233,196,106,0.65);
+  }
+
+  /* 4根射出的60-60-60-60金色光柱 */
+  .beams-layer {
+    position: absolute; left: 118px; top: 172px; width: 520px; height: 406px;
+    display: flex; justify-content: space-between; align-items: flex-end; z-index: 14;
+    pointer-events: none;
+  }
+  .beam-col {
+    width: 92px; height: 392px;
+    background: linear-gradient(180deg, rgba(255,230,163,0.92) 0%, rgba(233,196,106,0.52) 45%, rgba(233,196,106,0.06) 100%);
+    border-top: 4px solid #fff7d6;
+    box-shadow: 0 0 34px rgba(233,196,106,0.45);
+    mix-blend-mode: screen;
+    display: flex; justify-content: center; padding-top: 14px;
+    font-family: "Bahnschrift", sans-serif; font-size: 38px; font-weight: 900; color: #0b0e16;
+  }
+
+  /* 前倾3D漆红托盘 */
+  .box-tray {
+    position: absolute; left: 50px; top: 388px; width: 660px; height: 390px;
+    background: linear-gradient(170deg, #5c1111 0%, #2b0909 65%, #160404 100%);
+    border: 3.5px solid var(--gold); border-radius: 16px;
+    transform: rotateX(48deg) rotateZ(-2deg);
+    box-shadow: 0 36px 80px rgba(0,0,0,0.9), inset 0 0 40px rgba(233,196,106,0.14);
+    padding: 26px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+    z-index: 12;
+  }
+  .tray-cell {
+    border: 1.5px solid rgba(233,196,106,0.32); border-radius: 8px;
+    background: rgba(11,14,22,0.72);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 800; color: var(--paper2);
+  }
+  .tray-cell.lit {
+    background: rgba(233,196,106,0.28); border: 2px solid var(--gold-hi);
+    color: var(--gold-hi); box-shadow: inset 0 0 22px rgba(255,230,163,0.45);
+  }
+  .tray-cell.jade {
+    background: rgba(63,191,155,0.22); border: 2px solid var(--jade);
+    color: var(--jade-hi);
+  }
+
+  /* 左上角斜盖朱印：仅压盒体，绝不压文字 */
+  .seal-cheat {
+    position: absolute; left: 26px; top: 248px; z-index: 20;
+    padding: 12px 24px; border: 4.5px solid var(--cinnabar); border-radius: 8px;
+    background: rgba(20,6,6,0.78);
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 38px; font-weight: 900; color: #ff6b60; letter-spacing: 3px;
+    transform: rotate(-11deg); filter: url(#rough-seal);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.65);
+  }
 </style>
 </head>
 <body>
-  <div class="grid-bg"></div>
-  <div class="glow-gold"></div>
-  <div class="glow-blue"></div>
-  <div class="wrap">
-    <div class="left">
-      <div class="pill-top">三国杀OL 2026冬至 · 开源模型 + 免费在线计算器</div>
-      <div class="compare-row">
-        <span class="num-old">26,376 筹</span>
-        <span class="arrow-big">➔</span>
-        <span class="num-new">3,736 筹</span>
-      </div>
-      <div class="hero-save">暴省 85.9%！</div>
-      <div class="title-sub">
-        用<span>动态规划</span>算穿锦盒藏珍<br />
-        揭秘「60平台」与洗刷费暗门
-      </div>
-      <div class="bottom-tags">
-        <div class="b-tag hl">3秒抄作业口诀</div>
-        <div class="b-tag">双层MDP极值 2.701</div>
-        <div class="b-tag">30万步验算</div>
-      </div>
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="rough-seal">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <pattern id="huiwen" width="64" height="64" patternUnits="userSpaceOnUse">
+        <path d="M8 8 H56 V56 H16 V24 H40 V40 H28" fill="none" stroke="#E9C46A" stroke-width="1.2"/>
+      </pattern>
+    </defs>
+  </svg>
+  <svg class="pattern-edge" width="1920" height="1080"><rect width="1920" height="1080" fill="url(#huiwen)"/></svg>
+  <div class="light-warm"></div>
+  <div class="light-rim"></div>
+  <div class="vignette"></div>
+
+  <div class="left-zone">
+    <div class="top-row">
+      <div class="seal-winter">冬<br>至</div>
+      <div class="top-meta">三国杀OL · <span>开源模型 + 免费在线计算器</span></div>
     </div>
 
-    <div class="right">
-      <div class="card-hd">
-        <span>10格锦盒透视</span>
-        <span>λ* = 2.701 币/筹</span>
+    <div class="num-compare">
+      <div class="num-old-wrap">
+        <span class="num-old">26,376筹</span>
+        <svg class="strike-svg" viewBox="0 0 380 80">
+          <path d="M -8 56 Q 180 34 392 18" fill="none" stroke="#C8372D" stroke-width="11" stroke-linecap="round"/>
+        </svg>
       </div>
-      <div class="box-grid">
-        <div class="slot gold">1200<br><span style="font-size:15px">藏珍币</span></div>
-        <div class="slot coin50">50<br><span style="font-size:15px">洗刷费</span></div>
-        <div class="slot">将印</div>
-        <div class="slot">皮肤</div>
-        <div class="slot">夺宝</div>
-        <div class="slot">毛笔</div>
-        <div class="slot">手气</div>
-        <div class="slot">换将</div>
-        <div class="slot">点将</div>
-        <div class="slot">菜篮</div>
-      </div>
-      <div class="plat-box">
-        <div class="plat-title">策划暗门：第 5~8 抽锁定「60-60-60-60」平台</div>
-        <div class="bars">
-          <div class="bar-col"><span class="bar-num">20</span><div class="bar-rect" style="height:33%"></div></div>
-          <div class="bar-col"><span class="bar-num">36</span><div class="bar-rect" style="height:60%"></div></div>
-          <div class="bar-col"><span class="bar-num">48</span><div class="bar-rect" style="height:80%"></div></div>
-          <div class="bar-col"><span class="bar-num">56</span><div class="bar-rect" style="height:93%"></div></div>
-          <div class="bar-col"><span class="bar-num plat">60</span><div class="bar-rect plat" style="height:100%"></div></div>
-          <div class="bar-col"><span class="bar-num plat">60</span><div class="bar-rect plat" style="height:100%"></div></div>
-          <div class="bar-col"><span class="bar-num plat">60</span><div class="bar-rect plat" style="height:100%"></div></div>
-          <div class="bar-col"><span class="bar-num plat">60</span><div class="bar-rect plat" style="height:100%"></div></div>
-          <div class="bar-col"><span class="bar-num">40</span><div class="bar-rect" style="height:67%"></div></div>
-          <div class="bar-col"><span class="bar-num">20</span><div class="bar-rect" style="height:33%"></div></div>
-        </div>
-      </div>
+      <span class="arrow-gold">➔</span>
+      <span class="num-new">3,736筹</span>
     </div>
+
+    <div class="hero-wrap">
+      <div class="hero-beam"></div>
+      <div class="hero-save">暴省85.9%</div>
+    </div>
+
+    <div>
+      <div class="sub-title">用动态规划算穿锦盒藏珍</div>
+      <div class="sub-line2">揭秘 <b>60-60-60-60 平台</b> · 洗刷费套利暗门</div>
+    </div>
+  </div>
+
+  <div class="right-zone">
+    <div class="box-lid"><div class="box-lid-inner">锦盒藏珍</div></div>
+    <div class="ceiling-line"></div>
+    <div class="ceiling-label">λ* = 2.701</div>
+
+    <div class="beams-layer">
+      <div class="beam-col">60</div>
+      <div class="beam-col">60</div>
+      <div class="beam-col">60</div>
+      <div class="beam-col">60</div>
+    </div>
+
+    <div class="box-tray">
+      <div class="tray-cell lit">1200</div>
+      <div class="tray-cell lit">800</div>
+      <div class="tray-cell lit">500</div>
+      <div class="tray-cell lit">400</div>
+      <div class="tray-cell jade">50币</div>
+      <div class="tray-cell">将印</div>
+      <div class="tray-cell">皮肤</div>
+      <div class="tray-cell">夺宝</div>
+      <div class="tray-cell">毛笔</div>
+      <div class="tray-cell">菜篮</div>
+    </div>
+
+    <div class="seal-cheat">3秒抄作业</div>
   </div>
 </body>
 </html>

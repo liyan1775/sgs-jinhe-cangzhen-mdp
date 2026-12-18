@@ -7,6 +7,7 @@ import concurrent.futures
 import json
 import math
 import os
+import sys
 import subprocess
 import tempfile
 import time
@@ -107,12 +108,61 @@ def render_segment(args):
     return seg_idx, end_frame - start_frame, str(seg_out)
 
 
+def render_preview(browser_path: str, tl: dict, tl_text: str):
+    """快速渲染封面 + 7幕中段帧 + S2B第5拍收尾帧（约10秒）供美术总监终审。"""
+    keydir = OUTPUT / "keyframes"
+    keydir.mkdir(parents=True, exist_ok=True)
+    render_cover(browser_path)
+
+    samples = []
+    for i, sc in enumerate(tl["scenes"]):
+        mid = sc["start"] + 0.58 * (sc["end"] - sc["start"])
+        samples.append((f"{i+1:02d}_{sc['id']}_mid.png", mid))
+        if sc["id"] == "S2B_RULES_EXPLAIN":
+            end_shot = sc["start"] + 0.90 * (sc["end"] - sc["start"])
+            samples.append((f"{i+1:02d}_{sc['id']}_end5.png", end_shot))
+        elif sc["id"] == "S1_HOOK":
+            p2 = sc["start"] + 0.78 * (sc["end"] - sc["start"])
+            samples.append((f"{i+1:02d}_{sc['id']}_myth.png", p2))
+
+    with tempfile.TemporaryDirectory(dir=BUILD, prefix="prev-") as tmp:
+        env = {**os.environ, "TEMP": tmp, "TMP": tmp, "TMPDIR": tmp}
+        with sync_playwright() as api:
+            ctx = api.chromium.launch_persistent_context(
+                str(Path(tmp) / "profile"),
+                executable_path=browser_path,
+                headless=True,
+                args=["--disable-crash-reporter", "--disable-breakpad", "--disable-background-networking"],
+                env=env,
+                viewport={"width": 1920, "height": 1080},
+                device_scale_factor=1,
+            )
+            try:
+                page = ctx.pages[0]
+                errors = []
+                page.on("pageerror", lambda e: errors.append(str(e)))
+                page.add_init_script("window.TIMELINE = " + tl_text)
+                page.goto((TEMPLATES / "scene.html").as_uri(), wait_until="load")
+                page.evaluate("() => document.fonts.ready")
+                for fname, t in samples:
+                    page.evaluate("(t) => window.setTime(t)", t)
+                    page.screenshot(path=str(keydir / fname))
+                assert not errors, f"JS errors in preview: {errors}"
+            finally:
+                ctx.close()
+    print(f"[PREVIEW] 已生成 {len(samples)} 张样帧至 {keydir}")
+
+
 def main():
     t0 = time.perf_counter()
     tl_text = (BUILD / "timeline.json").read_text("utf-8")
     tl = json.loads(tl_text)
     total_frames = math.ceil(tl["duration"] * FPS)
     browser_path = browser_executable()
+
+    if "--preview" in sys.argv:
+        render_preview(browser_path, tl, tl_text)
+        return
 
     print(f">>> 1. 渲染 1920x1080 B站封面 ({browser_path})...", flush=True)
     render_cover(browser_path)
