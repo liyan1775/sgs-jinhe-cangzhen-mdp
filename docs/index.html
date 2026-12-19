@@ -134,7 +134,7 @@
   </div>
 
   <div class="note-bar">
-    📌 <b>v1.1 实测校准公告：</b>经 4 张实机截图证实弃盒重置刷费为 1 筹（R1b）；综合 3 份大样本（8,564 筹 → 15,950 币，均值 1.862 币/筹），<b>已新增「全币沉底 (α_all=0.30)」与完整 P10~P95 欧非概率分布</b>！<b>灵气（不可再生）与夺宝重置券（难攒）请谨慎兑换。</b>
+    📌 <b>v1.1 实测校准公告：</b>经 4 张实机截图证实弃盒重置刷费为 1 筹（R1b）；综合 <b>7 份实盘样本（17,782 筹 → 32,200 币，加权均值 1.811 币/筹）</b>，<b>已新增「全币沉底 (α_all=0.30)」与完整 P10~P95 欧非概率分布</b>！<b>OL 银两极易获取，夺宝重置券用完花 20 银两即可刷新，可放心换；灵气虽可银两合秀包但周产极少，按需慎换。</b>
   </div>
 
   <div class="tabs">
@@ -301,13 +301,17 @@
       <div id="dk-bars"></div>
     </div>
     <div class="card">
-      <h2>3 份玩家实盘样本对照（合计 8,564 筹 → 15,950 币，均值 1.862 币/筹）</h2>
+      <h2>7 份玩家实盘样本对照（合计 17,782 筹 → 32,200 币，加权均值 1.811 币/筹）</h2>
       <table>
         <thead><tr><th>样本来源</th><th class="num">消耗玉筹</th><th class="num">产出藏珍币</th><th class="num">效率 (币/筹)</th><th>模型定位</th></tr></thead>
         <tbody>
+          <tr><td>@岁月如歌ヽcAoG（评论区）</td><td class="num">4,000</td><td class="num">6,000</td><td class="num"><b>1.500</b></td><td>接近 α_all=0.10~0.15 / 沉底P90附近</td></tr>
           <tr><td>@敌法玛吉纳（评论区）</td><td class="num">4,000</td><td class="num">6,500</td><td class="num"><b>1.625</b></td><td>接近 α_all=0.25 沉底均值</td></tr>
-          <tr><td>UP主（暗影冲到死·截图核验）</td><td class="num">584</td><td class="num">1,000</td><td class="num"><b>1.712</b></td><td>吻合 α_all=0.30 沉底均值 / 均匀P91</td></tr>
-          <tr><td>@平明客（评论区）</td><td class="num">3,980</td><td class="num">8,450</td><td class="num"><b>2.123</b></td><td>吻合仅大奖沉底或 α_all≈0.55</td></tr>
+          <tr><td>@_冕北_（评论区）</td><td class="num">1,388</td><td class="num">2,350</td><td class="num"><b>1.693</b></td><td>精准吻合 α_all=0.30 沉底均值 (1.722)</td></tr>
+          <tr><td>UP主（暗影冲到死·截图核验）</td><td class="num">584</td><td class="num">1,000</td><td class="num"><b>1.712</b></td><td>吻合 α_all=0.30 沉底均值 / 样本中位数</td></tr>
+          <tr><td>@qxqianx（评论区）</td><td class="num">3,480</td><td class="num">7,150</td><td class="num"><b>2.055</b></td><td>偏欧 · 落入 α_all=0.30 的 P10~P25</td></tr>
+          <tr><td>@平明客（评论区）</td><td class="num">3,980</td><td class="num">8,450</td><td class="num"><b>2.123</b></td><td>偏欧 · 接近仅大奖沉底或 α_all≈0.55</td></tr>
+          <tr><td>@一世y繁华（评论区·约数）</td><td class="num">~350</td><td class="num">750</td><td class="num"><b>~2.143</b></td><td>小样本偏欧（出 1 次 400 大奖）</td></tr>
         </tbody>
       </table>
     </div>
@@ -537,8 +541,8 @@ const INV_ITEMS = [
   { name: "夺宝碎片", unit: 1, yc: 2, cap: 100, note: "酌情", safe: false },
   { name: "动态碎片", unit: 1, yc: 2, cap: 100, note: "酌情", safe: false },
   { name: "圣魂玄晶", unit: 1, yc: 30, cap: 10, note: "稀缺 · 慎换", warn: true },
-  { name: "灵气", unit: 10, yc: 5, cap: 100, note: "⚠️ 不可再生 · 慎换", warn: true },
-  { name: "夺宝重置券", unit: 10, yc: 5, cap: 200, note: "⚠️ 难攒 · 慎换", warn: true },
+  { name: "灵气", unit: 10, yc: 5, cap: 100, note: "⚠️ 银两虽易得但周产极少 · 按需慎换", warn: true },
+  { name: "夺宝重置券", unit: 10, yc: 5, cap: 200, note: "推荐（20银两可替代，OL银两易得）", safe: true },
 ];
 
 function initInvTable() {
