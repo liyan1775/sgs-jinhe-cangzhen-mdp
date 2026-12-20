@@ -101,6 +101,19 @@
     background: #0f172a; color: #fff; font-size: 13px; font-weight: 700;
   }
   .warn-tag { color: #fca5a5; font-size: 11px; }
+  .reason-tag { color: #94a3b8; font-size: 11px; line-height: 1.38; display: inline-block; margin-top: 2px; }
+  .tier-tag {
+    display: inline-block; padding: 1px 6px; border-radius: 5px; font-size: 10.5px;
+    font-weight: 800; margin-right: 5px; vertical-align: middle; letter-spacing: 0.2px;
+  }
+  .tier-t1 { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45); }
+  .tier-t2 { background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45); }
+  .tier-t3 { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
+  .tier-t4 { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+  .credit-bar {
+    background: rgba(245,158,11,0.09); border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 8px; padding: 8px 11px; margin-bottom: 10px; font-size: 12px; color: #fde68a; line-height: 1.5;
+  }
   .pill-btn {
     padding: 4px 9px; font-size: 12px; border-radius: 6px; border: 1px solid var(--border);
     background: var(--bg-soft); color: var(--gold-light); cursor: pointer;
@@ -134,7 +147,7 @@
   </div>
 
   <div class="note-bar">
-    📌 <b>v1.1 实测校准公告（2026-12-20 更新）：</b>经 4 张实机截图证实弃盒重置刷费为 1 筹（R1b）；综合 <b>20 份实盘样本（31,400 筹 → 56,150 币，加权均值 1.788、中位 1.773 币/筹）</b>，<b>「全币沉底 (α_all=0.30, λ*=1.722)」与 P10~P95 分布持续稳健贴合实盘</b>！<b>OL 银两极易获取，夺宝重置券用完花 20 银两即可刷新，可放心换；灵气虽可银两合秀包但周产极少，按需慎换。</b>
+    📌 <b>v1.1 实测校准公告（2026-12-20 更新）：</b>经 4 张实机截图证实弃盒重置刷费为 1 筹（R1b）；综合 <b>20 份实盘样本（31,400 筹 → 56,150 币，加权均值 1.788、中位 1.773 币/筹）</b>，<b>「全币沉底 (α_all=0.30, λ*=1.722)」与 P10~P95 分布持续稳健贴合实盘</b>！道具兑换优先级已对齐 <b>@神郭淮在OL肝精策</b> 精策体系：<b>地主豆/重置券(缺)/朱砂/灵宝/灵气(缺) ＞ 夺宝碎片/校印 ＞ 黄水晶/功勋 ＞ 动态碎片</b>（不建议强追 1w 币四大天王水晶，优先拿 3~4 组 1,000 币档补皮肤）。
   </div>
 
   <div class="tabs">
@@ -246,11 +259,18 @@
     <div class="grid-2">
       <div class="card">
         <h2>
-          <span>仓库存货换玉筹（上限 5,000 筹）</span>
-          <button class="pill-btn" onclick="fillOverflowPreset()">仅填溢出安全项</button>
+          <span>仓库存货换玉筹（按优先级从上到下）</span>
+          <span style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="pill-btn" onclick="fillOverflowPreset()">填推荐 T1~T2 (2,600筹)</button>
+            <button class="pill-btn" style="color:#94a3b8;" onclick="clearInvInputs()">清空</button>
+          </span>
         </h2>
+        <div class="credit-bar">
+          🙏 感谢 <b>@神郭淮在OL肝精策</b> 提供的兑换优先级参考<br>
+          排序：<b>地主豆、重置券(缺)、朱砂、灵宝、灵气(缺) ＞ 夺宝碎片、校印 ＞ 黄水晶、功勋 ＞ 动态碎片</b>
+        </div>
         <table>
-          <thead><tr><th>道具（已修正稀缺提示）</th><th>兑换比</th><th>你的数量</th><th class="num">可换筹</th></tr></thead>
+          <thead><tr><th>道具（按优先级从上到下）</th><th>兑换比</th><th>你的数量</th><th class="num">可换筹</th></tr></thead>
           <tbody id="inv-tbody"></tbody>
         </table>
         <div style="margin-top:12px;">
@@ -331,7 +351,7 @@
   </div>
 
   <div class="footer">
-    开源仓库：<a href="https://github.com/liyan1775/sgs-jinhe-cangzhen-mdp" target="_blank">github.com/liyan1775/sgs-jinhe-cangzhen-mdp</a> · MIT License · v1.1 实机校准版
+    开源仓库：<a href="https://github.com/liyan1775/sgs-jinhe-cangzhen-mdp" target="_blank">github.com/liyan1775/sgs-jinhe-cangzhen-mdp</a> · MIT License · v1.1 实机校准版 · 道具兑换优先级参考：<b>@神郭淮在OL肝精策</b>
   </div>
 </div>
 
@@ -545,30 +565,36 @@ function updateLiveVerdict() {
   }
 }
 
+// 道具兑换优先级顺序严格对齐 @神郭淮在OL肝精策
 const INV_ITEMS = [
-  { name: "功勋", unit: 100, yc: 2, cap: 200, note: "推荐（易溢出）", safe: true },
-  { name: "校尉将印", unit: 5, yc: 5, cap: 100, note: "推荐（1:1可回血）", safe: true },
-  { name: "地主豆", unit: 200, yc: 1, cap: 500, note: "推荐（易溢出）", safe: true },
-  { name: "朱砂", unit: 100, yc: 10, cap: 100, note: "按溢出酌情换", safe: false },
-  { name: "灵宝", unit: 10, yc: 4, cap: 100, note: "按溢出酌情换", safe: false },
-  { name: "夺宝碎片", unit: 1, yc: 2, cap: 100, note: "酌情", safe: false },
-  { name: "动态碎片", unit: 1, yc: 2, cap: 100, note: "酌情", safe: false },
-  { name: "圣魂玄晶", unit: 1, yc: 30, cap: 10, note: "稀缺 · 慎换", warn: true },
-  { name: "灵气", unit: 10, yc: 5, cap: 100, note: "⚠️ 银两虽易得但周产极少 · 按需慎换", warn: true },
-  { name: "夺宝重置券", unit: 10, yc: 5, cap: 200, note: "推荐（20银两可替代，OL银两易得）", safe: true },
+  { name: "地主豆", unit: 200, yc: 1, cap: 500, tier: "T1", tierCls: "tier-t1", note: "易溢出，换筹近 1:1 血赚（换灯仅 3:1~5:1）", preset: true },
+  { name: "夺宝重置券（缺）", unit: 10, yc: 5, cap: 200, tier: "T1", tierCls: "tier-t1", note: "20 银两即可替代刷新（双十一多已榨干，有余必换）", preset: false },
+  { name: "朱砂", unit: 100, yc: 10, cap: 100, tier: "T1", tierCls: "tier-t1", note: "相对 170 元宝/筹血赚 +116%，远比闪闪节划算", preset: true },
+  { name: "灵宝", unit: 10, yc: 4, cap: 100, tier: "T1", tierCls: "tier-t1", note: "灵宝将已齐优先拉满（未齐则跳过）", preset: true },
+  { name: "灵气（缺）", unit: 10, yc: 5, cap: 100, tier: "T1", tierCls: "tier-t1", note: "盲盒多已用空，有余高优换（商城银两买秀可少量补）", preset: false },
+  { name: "夺宝碎片", unit: 1, yc: 2, cap: 100, tier: "T2", tierCls: "tier-t2", note: "相对黄水晶/动态碎片单价最低，优先于后两者", preset: true },
+  { name: "校尉将印", unit: 5, yc: 5, cap: 100, tier: "T2", tierCls: "tier-t2", note: "换筹 1 印=50 功勋但升阶仅值 33.3，优先用印换（盒内可 1:1 回血）", preset: true },
+  { name: "黄水晶（圣魂玄晶）", unit: 1, yc: 30, cap: 10, tier: "T3", tierCls: "tier-t3", note: "对标 25 夺宝碎片/8 动态碎片亏 40%，留闪闪节更划算", preset: false, warn: true },
+  { name: "功勋", unit: 100, yc: 2, cap: 200, tier: "T3", tierCls: "tier-t3", note: "升阶性价比高于校印，建议优先留着升阶（溢出再换）", preset: false, warn: true },
+  { name: "动态碎片", unit: 1, yc: 2, cap: 100, tier: "T4", tierCls: "tier-t4", note: "仅值黄水晶 1/8 却亏 68%，留闪闪节拉四大天王水晶", preset: false, warn: true },
 ];
 
 function initInvTable() {
   document.getElementById("inv-tbody").innerHTML = INV_ITEMS.map((it, idx) => `
     <tr>
-      <td><b>${it.name}</b><br><span class="${it.warn ? 'warn-tag' : ''}" style="${it.warn ? '' : 'font-size:11px;color:#64748b'}">${it.note}</span></td>
+      <td><span class="tier-tag ${it.tierCls}">${it.tier}</span><b>${it.name}</b><br><span class="${it.warn ? 'warn-tag' : 'reason-tag'}">${it.note}</span></td>
       <td>${it.unit}→${it.yc}筹<br><span style="font-size:11px;color:#64748b">限${it.cap * it.yc}</span></td>
       <td><input id="inv-${idx}" class="inv-input" type="number" min="0" value="0" oninput="recalcBudget()" /></td>
       <td id="inv-yc-${idx}" class="num" style="font-weight:700;color:#fcd34d;">0</td>
     </tr>`).join("");
 }
 function fillOverflowPreset() {
-  INV_ITEMS.forEach((it, idx) => { document.getElementById(`inv-${idx}`).value = it.safe ? it.unit * it.cap : 0; });
+  INV_ITEMS.forEach((it, idx) => { document.getElementById(`inv-${idx}`).value = it.preset ? it.unit * it.cap : 0; });
+  recalcBudget();
+}
+function clearInvInputs() {
+  INV_ITEMS.forEach((_, idx) => { document.getElementById(`inv-${idx}`).value = 0; });
+  document.getElementById("extra-yc").value = 0;
   recalcBudget();
 }
 function setTarget(val, btn) {
@@ -613,7 +639,7 @@ function recalcBudget() {
   document.getElementById("bud-probs").textContent = `${pu.toFixed(0)}% / ${pc.toFixed(0)}%`;
   renderPct("pct-uniform", du);
   renderPct("pct-cal", dc);
-  document.getElementById("bud-advice").innerHTML = `以 <b>${t.toLocaleString()} 藏珍币</b>为例：哪怕按<b>实盘沉底</b>，中位数需要 <b>${Math.round(dc.p50)} 筹</b>，但欧皇 P10 仅 <b>${Math.round(dc.p10)} 筹</b>、偏非 P90 需 <b>${Math.round(dc.p90)} 筹</b>。<b>切勿只盯着平均值规划预算，按 P90 留足安全垫最稳！</b>`;
+  document.getElementById("bud-advice").innerHTML = `以 <b>${t.toLocaleString()} 藏珍币</b>为例：哪怕按<b>实盘沉底</b>，中位数需要 <b>${Math.round(dc.p50)} 筹</b>，但欧皇 P10 仅 <b>${Math.round(dc.p10)} 筹</b>、偏非 P90 需 <b>${Math.round(dc.p90)} 筹</b>。<b>切勿只盯着平均值规划预算，按 P90 留足安全垫最稳！</b><br><span style="color:#fde68a;">💡 兑换目标参考（感谢 <b>@神郭淮在OL肝精策</b>）：不建议强冲 1w 币四大天王水晶（实盘中位 5,851 筹免氪缺口大），优先拿至多 <b>3~4 组 1,000 币档</b>补普通武动皮肤，四大天王水晶留闪闪节换更省。</span>`;
 }
 function initDkBars() {
   const D = [20,36,48,56,60,60,60,60,40,20], E = [46.0,48.9,50.5,50.9,50.0,48.0,45.0,40.0,30.0,20.0];
