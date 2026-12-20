@@ -4,7 +4,10 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
 [![Live Calculator](https://img.shields.io/badge/在线决策计算器_v1.1-GitHub_Pages-10b981.svg)](https://liyan1775.github.io/sgs-jinhe-cangzhen-mdp/)
 
-> 👉 **直接抄作业 & 实时算欧非把握度**：打开免费在线工具 **[锦盒藏珍·最优决策计算器 v1.1](https://liyan1775.github.io/sgs-jinhe-cangzhen-mdp/)**（已实机校准 `R1b` 口径 + 支持「官网均匀 / 实盘全币沉底 / 极端沉底」三档切换）
+> [!WARNING]
+> **公告文字漏洞提醒**：《三国杀OL》官方公告仅公示了 **「刷新出道具的概率」**，**压根未公示「盒内 10 格抽取是否等概率」**！截至 `2026-12-20` 汇总评论区与 UP 主共 **20 份实盘（`31,400 筹 → 56,150 币`，加权均值 `1.788`、中位 `1.773`）**，明显低于等概率理论值 `2.579`。**[在线计算器](https://liyan1775.github.io/sgs-jinhe-cangzhen-mdp/) 现已默认切至「全币沉底校准档 (`α_all = 0.30, λ* = 1.722`)」**（仍支持一键切回官网均匀 / 极端沉底）。
+
+> 👉 **直接抄作业 & 实时算欧非把握度**：打开免费在线工具 **[锦盒藏珍·最优决策计算器 v1.1](https://liyan1775.github.io/sgs-jinhe-cangzhen-mdp/)**（默认 `R1b + 全币沉底校准`，已对齐 `@神郭淮在OL肝精策` 道具兑换优先级）
 
 ---
 

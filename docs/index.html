@@ -37,8 +37,8 @@
   }
   .badge.gold { background: rgba(245,158,11,0.14); color: #fcd34d; border-color: rgba(245,158,11,0.35); }
   .note-bar {
-    font-size: 12.5px; color: #fde68a; background: rgba(245,158,11,0.1);
-    border: 1px solid rgba(245,158,11,0.3); border-radius: 10px; padding: 9px 14px; margin-bottom: 14px;
+    font-size: 12.8px; color: #fee2e2; background: rgba(239,68,68,0.12);
+    border: 1px solid rgba(248,113,113,0.48); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; line-height: 1.55;
   }
   .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
   .tab-btn {
@@ -147,7 +147,7 @@
   </div>
 
   <div class="note-bar">
-    📌 <b>v1.1 实测校准公告（2026-12-20 更新）：</b>经 4 张实机截图证实弃盒重置刷费为 1 筹（R1b）；综合 <b>20 份实盘样本（31,400 筹 → 56,150 币，加权均值 1.788、中位 1.773 币/筹）</b>，<b>「全币沉底 (α_all=0.30, λ*=1.722)」与 P10~P95 分布持续稳健贴合实盘</b>！道具兑换优先级已对齐 <b>@神郭淮在OL肝精策</b> 精策体系：<b>地主豆/重置券(缺)/朱砂/灵宝/灵气(缺) ＞ 夺宝碎片/校印 ＞ 黄水晶/功勋 ＞ 动态碎片</b>（不建议强追 1w 币四大天王水晶，优先拿 3~4 组 1,000 币档补皮肤）。
+    ⚠️ <b>公告文字漏洞提醒：</b>官方公告仅公示了<b>「刷新出道具的概率」</b>，<b>压根未公示「盒内 10 格抽取是否等概率」</b>！截至 2026-12-20 汇总 <b>20 份实盘（31,400 筹 → 56,150 币，加权均值 1.788、中位 1.773）</b>，<b>本计算器现已默认切至「全币沉底校准档 (α_all=0.30, λ*=1.722)」</b>（仍支持一键切回官网均匀 / 极端沉底），道具兑换优先级已对齐 <b>@神郭淮在OL肝精策</b>。
   </div>
 
   <div class="tabs">
@@ -162,14 +162,14 @@
       <div class="card">
         <h2>
           <span>输入当前游戏内锦盒状态</span>
-          <span id="solver-lam-badge" style="font-size:12px;color:#6ee7b7;font-weight:700;">λ* = 2.579 币/筹</span>
+          <span id="solver-lam-badge" style="font-size:12px;color:#fcd34d;font-weight:700;">λ* = 1.722 币/筹</span>
         </h2>
 
         <div class="field-group">
-          <span class="field-label">模型档位（全币权重 α_all：连 50 币一起压权）</span>
+          <span class="field-label">模型档位（全币权重 α_all：默认已切至实盘沉底校准档）</span>
           <div class="btn-row" id="grp-alpha">
-            <button class="opt-btn green active" onclick="setParam('alpha', 1.0, this)">官网均匀 (α=1.00)</button>
-            <button class="opt-btn" onclick="setParam('alpha', 0.30, this)">实盘校准 (α=0.30)</button>
+            <button class="opt-btn green" onclick="setParam('alpha', 1.0, this)">官网均匀 (α=1.00)</button>
+            <button class="opt-btn active" onclick="setParam('alpha', 0.30, this)">实盘校准 (α=0.30 · 默认)</button>
             <button class="opt-btn red" onclick="setParam('alpha', 0.05, this)">极端沉底 (α=0.05)</button>
           </div>
         </div>
@@ -474,7 +474,7 @@ function solveMDP(alphaAll) {
 }
 
 const SOLVER_CACHE = { "1": solveMDP(1.0), "0.3": solveMDP(0.30), "0.05": solveMDP(0.05) };
-const STATE = { alpha: 1.0, m: 0, J: 0, n50: 0, k: 0, jrem: 1 };
+const STATE = { alpha: 0.30, m: 0, J: 0, n50: 0, k: 0, jrem: 1 };
 
 function switchTab(id, btn) {
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
