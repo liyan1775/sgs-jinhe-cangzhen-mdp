@@ -147,7 +147,7 @@
   </div>
 
   <div class="note-bar">
-    ⚠️ <b>公告文字漏洞提醒：</b>官方公告仅公示了<b>「刷新出道具的概率」</b>，<b>压根未公示「盒内 10 格抽取是否等概率」</b>！截至 2026-12-20 汇总 <b>20 份实盘（31,400 筹 → 56,150 币，加权均值 1.788、中位 1.773）</b>，<b>本计算器现已默认切至「全币沉底校准档 (α_all=0.30, λ*=1.722)」</b>（仍支持一键切回官网均匀 / 极端沉底），道具兑换优先级已对齐 <b>@神郭淮在OL肝精策</b>。
+    ⚠️ <b>公告文字漏洞 &amp; 12.21 扩容更新：</b>官方仅公示<b>「刷新概率」</b>，未公示<b>「盒内 10 格等概率抽取」</b>！截至 12.21 汇总 <b>25 份实盘（35,682 筹 → 65,700 币，加权均值 1.841；11 份千筹大样本均值 1.797）</b>，<b>默认已切至「全币沉底校准档 (α_all=0.30, λ*=1.722)」</b>（@落念 25 次 3 抽中 3 次=12.0%，精准贴合该档 10.6%）。<b>12.21 中午官改已将地主豆/朱砂/黄水晶/动态碎片上限大幅扩容，T1~T4 拉满共 7,000 筹！</b>
   </div>
 
   <div class="tabs">
@@ -259,15 +259,17 @@
     <div class="grid-2">
       <div class="card">
         <h2>
-          <span>仓库存货换玉筹（按优先级从上到下）</span>
+          <span>仓库存货换玉筹（12.21 扩容版）</span>
           <span style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="pill-btn" onclick="fillOverflowPreset()">填推荐 T1~T2 (2,600筹)</button>
+            <button class="pill-btn" onclick="fillPreset('t12')">填 T1~T2 (5,100筹)</button>
+            <button class="pill-btn" style="color:#6ee7b7;" onclick="fillPreset('t14')">填 T1~T4 (7,000筹)</button>
             <button class="pill-btn" style="color:#94a3b8;" onclick="clearInvInputs()">清空</button>
           </span>
         </h2>
         <div class="credit-bar">
-          🙏 感谢 <b>@神郭淮在OL肝精策</b> 提供的兑换优先级参考<br>
-          排序：<b>地主豆、重置券(缺)、朱砂、灵宝、灵气(缺) ＞ 夺宝碎片、校印 ＞ 黄水晶、功勋 ＞ 动态碎片</b>
+          🙏 感谢 <b>@神郭淮在OL肝精策</b> 提供的 12.21 扩容版优先级参考（《精策学院》第六期）<br>
+          排序：<b>地主豆、重置券(缺)、朱砂、灵宝、灵气(缺) ＞ 夺宝碎片、校印 ＞ 黄水晶、功勋 ＞ 动态碎片</b><br>
+          <span style="color:#cbd5e1;font-size:11.3px;">12.21 中午官改：地主豆(500→1000)、朱砂(1000→3000)、黄水晶(300→900)、动态碎片(200→600)已扩容，T1~T4 拉满共 <b>7,000 筹</b>！</span>
         </div>
         <table>
           <thead><tr><th>道具（按优先级从上到下）</th><th>兑换比</th><th>你的数量</th><th class="num">可换筹</th></tr></thead>
@@ -321,12 +323,13 @@
       <div id="dk-bars"></div>
     </div>
     <div class="card">
-      <h2>20 份玩家实盘样本对照（合计 31,400 筹 → 56,150 币 · 加权均值 1.788 · 中位 1.773 币/筹）</h2>
+      <h2>25 份玩家实盘样本对照（35,682 筹 → 65,700 币 · 全部均值 1.841 · 11 份千筹大样本均值 1.797）</h2>
       <table>
         <thead><tr><th>样本来源</th><th class="num">消耗玉筹</th><th class="num">产出藏珍币</th><th class="num">效率 (币/筹)</th><th>备注 / 模型定位</th></tr></thead>
         <tbody>
           <tr><td>@伊似约华苑</td><td class="num">550</td><td class="num">400</td><td class="num"><b>0.727</b></td><td>另收 50 毛笔（策略混杂）</td></tr>
           <tr><td>@Tom0rIN_</td><td class="num">610</td><td class="num">550</td><td class="num"><b>0.902</b></td><td>按计算器 0.30/0.05 切换 · 11 刷仅 2 个 50 币</td></tr>
+          <tr><td>@重度患者呀</td><td class="num">1,055</td><td class="num">1,050</td><td class="num"><b>0.995</b></td><td>另收 75 毛笔（策略混杂）</td></tr>
           <tr><td>@也许好也许坏（大号）</td><td class="num">565</td><td class="num">750</td><td class="num"><b>1.327</b></td><td>100+50 池抽满 10 次</td></tr>
           <tr><td>@也许好也许坏（小号）</td><td class="num">568</td><td class="num">850</td><td class="num"><b>1.496</b></td><td>明细：451 筹 500 币 + 117 筹 350 币</td></tr>
           <tr><td>@岁月如歌ヽcAoG</td><td class="num">4,000</td><td class="num">6,000</td><td class="num"><b>1.500</b></td><td>千筹大样本 · 沉底 P90 附近</td></tr>
@@ -335,6 +338,7 @@
           <tr><td>@_冕北_</td><td class="num">1,388</td><td class="num">2,350</td><td class="num"><b>1.693</b></td><td>含少量皮肤/毛笔盒 · 贴合 α_all=0.30</td></tr>
           <tr><td>@谷节当</td><td class="num">1,755</td><td class="num">3,000</td><td class="num"><b>1.709</b></td><td>见 50 币全抽完策略（运气极好）</td></tr>
           <tr><td>UP主（暗影冲到死·截图核验）</td><td class="num">584</td><td class="num">1,000</td><td class="num"><b>1.712</b></td><td>S* · 精准贴合 α_all=0.30 (1.722)</td></tr>
+          <tr><td>@落念（逐次流水核验）</td><td class="num">1,185</td><td class="num">2,100</td><td class="num"><b>1.772</b></td><td>严格按 α=0.30 · 25 次 3 抽中 3 次(12.0%) · 7 大奖 5 次沉底</td></tr>
           <tr><td>@撸秃每一只猫</td><td class="num">600</td><td class="num">1,100</td><td class="num"><b>1.833</b></td><td>按计算器执行</td></tr>
           <tr><td>@明柏-</td><td class="num">160</td><td class="num">300</td><td class="num"><b>1.875</b></td><td>小样本 · 拿钥匙和武将包收手</td></tr>
           <tr><td>@含泪吃下猪脚饭</td><td class="num">570</td><td class="num">1,100</td><td class="num"><b>1.930</b></td><td>另收 30 毛笔</td></tr>
@@ -344,7 +348,10 @@
           <tr><td>@一世y繁华（约数）</td><td class="num">~350</td><td class="num">750</td><td class="num"><b>~2.143</b></td><td>S* 实战 · 出 1 次 400 大奖</td></tr>
           <tr><td>@贪尘世风流</td><td class="num">700</td><td class="num">1,550</td><td class="num"><b>2.214</b></td><td>偏欧</td></tr>
           <tr><td>@极星V</td><td class="num">583</td><td class="num">1,300</td><td class="num"><b>2.230</b></td><td>大奖保底 · 50 币前 3 抽中 1 次</td></tr>
+          <tr><td>@Douglus</td><td class="num">442</td><td class="num">1,000</td><td class="num"><b>2.262</b></td><td>按策略亲测</td></tr>
+          <tr><td>@bili_1871836304</td><td class="num">1,000</td><td class="num">2,400</td><td class="num"><b>2.400</b></td><td>另收 40 毛笔</td></tr>
           <tr><td>@Bill--Chen（置顶楼累计）</td><td class="num">1,569</td><td class="num">4,150</td><td class="num"><b>2.645</b></td><td>S* 严格执行 · 跑赢官网均匀上限 2.579！</td></tr>
+          <tr><td>@雨女无瓜芜湖</td><td class="num">600</td><td class="num">3,000</td><td class="num"><b>5.000</b></td><td>极欧离群 · 起手刷出组一 1,200 币大奖</td></tr>
         </tbody>
       </table>
     </div>
@@ -565,18 +572,18 @@ function updateLiveVerdict() {
   }
 }
 
-// 道具兑换优先级顺序严格对齐 @神郭淮在OL肝精策
+// 道具兑换优先级顺序严格对齐 @神郭淮在OL肝精策（含 2026-12-21 中午官改扩容上限）
 const INV_ITEMS = [
-  { name: "地主豆", unit: 200, yc: 1, cap: 500, tier: "T1", tierCls: "tier-t1", note: "易溢出，换筹近 1:1 血赚（换灯仅 3:1~5:1）", preset: true },
-  { name: "夺宝重置券（缺）", unit: 10, yc: 5, cap: 200, tier: "T1", tierCls: "tier-t1", note: "20 银两即可替代刷新（双十一多已榨干，有余必换）", preset: false },
-  { name: "朱砂", unit: 100, yc: 10, cap: 100, tier: "T1", tierCls: "tier-t1", note: "相对 170 元宝/筹血赚 +116%，远比闪闪节划算", preset: true },
-  { name: "灵宝", unit: 10, yc: 4, cap: 100, tier: "T1", tierCls: "tier-t1", note: "灵宝将已齐优先拉满（未齐则跳过）", preset: true },
-  { name: "灵气（缺）", unit: 10, yc: 5, cap: 100, tier: "T1", tierCls: "tier-t1", note: "盲盒多已用空，有余高优换（商城银两买秀可少量补）", preset: false },
-  { name: "夺宝碎片", unit: 1, yc: 2, cap: 100, tier: "T2", tierCls: "tier-t2", note: "相对黄水晶/动态碎片单价最低，优先于后两者", preset: true },
-  { name: "校尉将印", unit: 5, yc: 5, cap: 100, tier: "T2", tierCls: "tier-t2", note: "换筹 1 印=50 功勋但升阶仅值 33.3，优先用印换（盒内可 1:1 回血）", preset: true },
-  { name: "黄水晶（圣魂玄晶）", unit: 1, yc: 30, cap: 10, tier: "T3", tierCls: "tier-t3", note: "对标 25 夺宝碎片/8 动态碎片亏 40%，留闪闪节更划算", preset: false, warn: true },
-  { name: "功勋", unit: 100, yc: 2, cap: 200, tier: "T3", tierCls: "tier-t3", note: "升阶性价比高于校印，建议优先留着升阶（溢出再换）", preset: false, warn: true },
-  { name: "动态碎片", unit: 1, yc: 2, cap: 100, tier: "T4", tierCls: "tier-t4", note: "仅值黄水晶 1/8 却亏 68%，留闪闪节拉四大天王水晶", preset: false, warn: true },
+  { name: "地主豆", unit: 200, yc: 1, cap: 1000, tier: "T1", tierCls: "tier-t1", note: "12.21扩容至1000筹 · 易溢出近1:1血赚（光它就够拿1张1000币皮）", presetT12: true, presetAll: true },
+  { name: "夺宝重置券（缺）", unit: 10, yc: 5, cap: 200, tier: "T1", tierCls: "tier-t1", note: "20 银两即可替代刷新（双十一多已榨干，有余必换）", presetT12: false, presetAll: false },
+  { name: "朱砂", unit: 100, yc: 10, cap: 300, tier: "T1", tierCls: "tier-t1", note: "12.21扩容至3000筹 · 相对170元宝/筹血赚+116%，远比闪闪节划算", presetT12: true, presetAll: true },
+  { name: "灵宝", unit: 10, yc: 4, cap: 100, tier: "T1", tierCls: "tier-t1", note: "灵宝将已齐优先拉满（未齐则跳过）", presetT12: true, presetAll: true },
+  { name: "灵气（缺）", unit: 10, yc: 5, cap: 100, tier: "T1", tierCls: "tier-t1", note: "盲盒多已用空，有余高优换（商城银两买秀可少量补）", presetT12: false, presetAll: false },
+  { name: "夺宝碎片", unit: 1, yc: 2, cap: 100, tier: "T2", tierCls: "tier-t2", note: "相对黄水晶/动态碎片单价最低，优先于后两者", presetT12: true, presetAll: true },
+  { name: "校尉将印", unit: 5, yc: 5, cap: 100, tier: "T2", tierCls: "tier-t2", note: "换筹 1 印=50 功勋但升阶仅值 33.3，优先用印换（盒内可 1:1 回血）", presetT12: true, presetAll: true },
+  { name: "黄水晶（圣魂玄晶）", unit: 1, yc: 30, cap: 30, tier: "T3", tierCls: "tier-t3", note: "12.21扩容至900筹 · 追1w币水晶可补（比闪闪节50颗省一半）", presetT12: false, presetAll: true, warn: true },
+  { name: "功勋", unit: 100, yc: 2, cap: 200, tier: "T3", tierCls: "tier-t3", note: "升阶性价比高于校印，建议优先留着升阶（溢出再换）", presetT12: false, presetAll: true, warn: true },
+  { name: "动态碎片", unit: 1, yc: 2, cap: 300, tier: "T4", tierCls: "tier-t4", note: "12.21扩容至600筹 · 单价亏68%，留闪闪节或最后保底补筹", presetT12: false, presetAll: true, warn: true },
 ];
 
 function initInvTable() {
@@ -588,8 +595,11 @@ function initInvTable() {
       <td id="inv-yc-${idx}" class="num" style="font-weight:700;color:#fcd34d;">0</td>
     </tr>`).join("");
 }
-function fillOverflowPreset() {
-  INV_ITEMS.forEach((it, idx) => { document.getElementById(`inv-${idx}`).value = it.preset ? it.unit * it.cap : 0; });
+function fillPreset(mode) {
+  INV_ITEMS.forEach((it, idx) => {
+    const on = mode === "t14" ? it.presetAll : it.presetT12;
+    document.getElementById(`inv-${idx}`).value = on ? it.unit * it.cap : 0;
+  });
   recalcBudget();
 }
 function clearInvInputs() {
@@ -639,7 +649,7 @@ function recalcBudget() {
   document.getElementById("bud-probs").textContent = `${pu.toFixed(0)}% / ${pc.toFixed(0)}%`;
   renderPct("pct-uniform", du);
   renderPct("pct-cal", dc);
-  document.getElementById("bud-advice").innerHTML = `以 <b>${t.toLocaleString()} 藏珍币</b>为例：哪怕按<b>实盘沉底</b>，中位数需要 <b>${Math.round(dc.p50)} 筹</b>，但欧皇 P10 仅 <b>${Math.round(dc.p10)} 筹</b>、偏非 P90 需 <b>${Math.round(dc.p90)} 筹</b>。<b>切勿只盯着平均值规划预算，按 P90 留足安全垫最稳！</b><br><span style="color:#fde68a;">💡 兑换目标参考（感谢 <b>@神郭淮在OL肝精策</b>）：不建议强冲 1w 币四大天王水晶（实盘中位 5,851 筹免氪缺口大），优先拿至多 <b>3~4 组 1,000 币档</b>补普通武动皮肤，四大天王水晶留闪闪节换更省。</span>`;
+  document.getElementById("bud-advice").innerHTML = `以 <b>${t.toLocaleString()} 藏珍币</b>为例：哪怕按<b>实盘沉底</b>，中位数需要 <b>${Math.round(dc.p50)} 筹</b>，欧皇 P10 仅 <b>${Math.round(dc.p10)} 筹</b>、偏非 P90 需 <b>${Math.round(dc.p90)} 筹</b>。<b>按 P90 留足安全垫最稳！</b><br><span style="color:#fde68a;">💡 12.21 扩容后目标建议（感谢 <b>@神郭淮在OL肝精策</b>）：T1~T4 拉满共 <b>7,000 筹</b>，零元宝稳保 1w 币！资源足的老玩家推荐追 <b>1 个四大天王水晶</b>（T1~T2+20黄水晶=5,700筹，比闪闪节省一半黄水晶）；武动不齐优先补 <b>1,000 币档</b>（光地主豆就够拿 1 张皮）。</span>`;
 }
 function initDkBars() {
   const D = [20,36,48,56,60,60,60,60,40,20], E = [46.0,48.9,50.5,50.9,50.0,48.0,45.0,40.0,30.0,20.0];

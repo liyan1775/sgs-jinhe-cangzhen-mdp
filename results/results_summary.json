@@ -1,6 +1,6 @@
 {
   "version": "1.1-R1b-calibrated",
-  "calibration_note": "基于 UP 主 4 张实机截图实锤：满 3 抽弃盒重置刷费为 1 筹，换新盒付 1 筹 (R1b)；截至 2026-12-20 汇总评论区与 UP 主共 20 份实盘样本 (31,400 筹 -> 56,150 币，加权均值 1.788 币/筹，中位 1.773 币/筹，拟合 α_all ≈ 0.35)，v1.1 预设全币沉底校准档 α_all = 0.30 (1.722 币/筹) 稳健有效。",
+  "calibration_note": "基于 UP 主 4 张实机截图实锤 R1b（满 3 抽弃盒重置刷费为 1 筹，换新盒付 1 筹）；截至 2026-12-21 汇总共 25 份实盘样本 (35,682 筹 -> 65,700 币，加权均值 1.841、中位 1.833；11 份千筹以上大样本加权均值 1.797 币/筹)。其中 @落念 首次给出逐次流水：严格按 α=0.30 执行 25 次 3 抽命中 3 次 (12.0%)，与理论 10.6% 高度吻合，显著低于均匀档 30.0% (p=0.033)。2026-12-21 中午官方已扩容圣魂玄晶(10→30)/动态碎片(100→300)/朱砂(100→300)/地主豆(500→1000)上限，T1~T4 拉满共 7,000 筹。",
   "empirical_samples": [
     {
       "name": "UP主(暗影冲到死)",
@@ -141,6 +141,41 @@
       "coins": 400,
       "ratio": 0.7273,
       "note": "另收50毛笔"
+    },
+    {
+      "name": "@重度患者呀",
+      "cost": 1055,
+      "coins": 1050,
+      "ratio": 0.9953,
+      "note": "另收75毛笔（策略混杂）"
+    },
+    {
+      "name": "@落念",
+      "cost": 1185,
+      "coins": 2100,
+      "ratio": 1.7722,
+      "note": "严格按α=0.30·25次3抽中3次(12%)·7大奖5次沉底"
+    },
+    {
+      "name": "@雨女无瓜芜湖",
+      "cost": 600,
+      "coins": 3000,
+      "ratio": 5.0,
+      "note": "极欧·起手刷出组一1200币大奖"
+    },
+    {
+      "name": "@Douglus",
+      "cost": 442,
+      "coins": 1000,
+      "ratio": 2.2624,
+      "note": "按策略亲测"
+    },
+    {
+      "name": "@bili_1871836304",
+      "cost": 1000,
+      "coins": 2400,
+      "ratio": 2.4,
+      "note": "另收40毛笔"
     }
   ],
   "bang_bang": {
@@ -833,14 +868,22 @@
   },
   "elapsed_seconds": 67.82,
   "empirical_summary": {
-    "n_samples": 20,
-    "total_cost": 31400,
-    "total_coins": 56150,
-    "weighted_mean": 1.7882,
-    "median_ratio": 1.7728,
+    "n_samples": 25,
+    "total_cost": 35682,
+    "total_coins": 65700,
+    "weighted_mean": 1.8413,
+    "median_ratio": 1.8333,
     "min_ratio": 0.7273,
-    "max_ratio": 2.645,
-    "best_fit_alpha_all": 0.349,
-    "updated_at": "2026-12-20"
+    "max_ratio": 5.0,
+    "large_1000_plus_n": 11,
+    "large_1000_plus_weighted_mean": 1.7967,
+    "best_fit_alpha_all": 0.389,
+    "luonian_3draw_hit_log": {
+      "hits": 3,
+      "trials": 25,
+      "rate": 0.12,
+      "jackpots_slot10": "5/7"
+    },
+    "updated_at": "2026-12-21"
   }
 }
